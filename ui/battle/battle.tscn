@@ -1,0 +1,220 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://ui/battle/battle.gd" id="code"]
+[ext_resource type="PackedScene" path="res://ui/customizer/portrait.tscn" id="portrait"]
+[ext_resource type="Script" path="res://ui/battle/battle_hit_region.gd" id="hit"]
+[ext_resource type="Texture2D" path="res://assets/battle/ground_001.png" id="road"]
+[ext_resource type="Texture2D" path="res://assets/battle/soil_section_003.png" id="soil"]
+[ext_resource type="PackedScene" path="res://ui/battle/forecast_side.tscn" id="side"]
+[ext_resource type="Script" path="res://ui/battle/attack_playback.gd" id="playback"]
+[ext_resource type="Script" path="res://ui/battle/defeat_motion.gd" id="defeat"]
+[ext_resource type="PackedScene" path="res://ui/battle/result_notice.tscn" id="result"]
+[ext_resource type="SystemFont" path="res://ui/customizer/ui_font.tres" id="font"]
+
+[ext_resource type="Script" path="res://ui/battle/ink_pose.gd" id="ink_pose"]
+[ext_resource type="PackedScene" path="res://ui/battle/iron_sword.tscn" id="iron_sword"]
+
+[ext_resource type="Script" path="res://ui/battle/hit_reaction.gd" id="reaction"]
+
+[ext_resource type="PackedScene" path="res://ui/battle/contact_ink.tscn" id="contact_ink"]
+[ext_resource type="Script" path="res://ui/battle/attack_motion.gd" id="attack_motion"]
+
+[sub_resource type="Resource" id="default_normal"]
+script = ExtResource("attack_motion")
+
+[sub_resource type="Resource" id="default_critical"]
+script = ExtResource("attack_motion")
+duration = 1.50
+contact_time = 0.24
+
+[sub_resource type="FontVariation" id="damage_font"]
+base_font = ExtResource("font")
+variation_embolden = 0.8
+
+[node name="Battle" type="Control"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("code")
+
+[node name="ResultNotice" parent="." instance=ExtResource("result")]
+visible = false
+
+[node name="Battlefield" type="Control" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Terrain" type="Control" parent="Battlefield"]
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = 30
+offset_bottom = 163
+mouse_filter = 0
+
+[node name="Strip" type="Control" parent="Battlefield/Terrain"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="SoilSection" type="TextureRect" parent="Battlefield/Terrain/Strip"]
+anchor_right = 1.0
+offset_top = 69
+offset_bottom = 133
+mouse_filter = 2
+texture_repeat = 2
+texture = ExtResource("soil")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="RoadSurface" type="TextureRect" parent="Battlefield/Terrain/Strip"]
+anchor_right = 1.0
+offset_bottom = 82
+mouse_filter = 2
+texture_repeat = 2
+texture = ExtResource("road")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="Actors" type="Control" parent="Battlefield"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Player" parent="Battlefield/Actors" instance=ExtResource("portrait")]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -145
+offset_right = 145
+offset_top = -145
+offset_bottom = 185
+scale = Vector2(0.5, 0.5)
+pivot_offset = Vector2(145, 145)
+mouse_filter = 0
+
+[node name="InkPose" type="Node2D" parent="Battlefield/Actors/Player"]
+visible = false
+script = ExtResource("ink_pose")
+
+[node name="HitReaction" type="Node2D" parent="Battlefield/Actors/Player" node_paths=PackedStringArray("contact_ink")]
+script = ExtResource("reaction")
+contact_ink = NodePath("../../../Contacts/Player")
+
+[node name="Enemy" parent="Battlefield/Actors" instance=ExtResource("portrait")]
+visible = false
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -145
+offset_right = 145
+offset_top = -145
+offset_bottom = 185
+scale = Vector2(-0.5, 0.5)
+pivot_offset = Vector2(145, 145)
+mouse_filter = 0
+
+[node name="InkPose" type="Node2D" parent="Battlefield/Actors/Enemy"]
+visible = false
+script = ExtResource("ink_pose")
+
+[node name="HitReaction" type="Node2D" parent="Battlefield/Actors/Enemy" node_paths=PackedStringArray("contact_ink")]
+script = ExtResource("reaction")
+contact_ink = NodePath("../../../Contacts/Enemy")
+
+[node name="AttackPlayback" type="Node2D" parent="Battlefield" node_paths=PackedStringArray("player","enemy","player_info","enemy_info")]
+script = ExtResource("playback")
+player = NodePath("../Actors/Player")
+enemy = NodePath("../Actors/Enemy")
+default_normal = SubResource("default_normal")
+default_critical = SubResource("default_critical")
+player_info = NodePath("../../BattleInfo/PlayerInfo")
+enemy_info = NodePath("../../BattleInfo/EnemyInfo")
+
+[node name="IronSword" parent="Battlefield/AttackPlayback" instance=ExtResource("iron_sword")]
+
+[node name="DefeatMotion" type="Node" parent="Battlefield/AttackPlayback"]
+script = ExtResource("defeat")
+
+[node name="FloatingText" type="Node2D" parent="Battlefield/AttackPlayback"]
+z_index = 4
+visible = false
+
+[node name="Amount" type="Label" parent="Battlefield/AttackPlayback/FloatingText"]
+offset_left = -90
+offset_right = 90
+offset_top = -30
+offset_bottom = 30
+mouse_filter = 2
+theme_override_fonts/font = SubResource("damage_font")
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_outline_color = Color(0.2784, 0.2078, 0.1451, 1)
+theme_override_constants/outline_size = 7
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Contacts" type="Node2D" parent="Battlefield"]
+
+[node name="Player" parent="Battlefield/Contacts" instance=ExtResource("contact_ink")]
+
+[node name="Enemy" parent="Battlefield/Contacts" instance=ExtResource("contact_ink")]
+
+[node name="EncounterNotice" type="Label" parent="."]
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_right = 144.0
+offset_top = -41.0
+offset_bottom = 13.0
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0.98, 0.95, 0.86, 1)
+theme_override_constants/outline_size = 2
+text = "寻找对手中"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BattleInfo" type="Control" parent="."]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -360.0
+offset_top = 84.0
+offset_right = 360.0
+offset_bottom = 225.333
+mouse_filter = 2
+
+[node name="PlayerInfo" parent="BattleInfo" instance=ExtResource("side")]
+anchor_bottom = 1.0
+offset_left = 1.333
+offset_right = 356.0
+
+[node name="EnemyInfo" parent="BattleInfo" instance=ExtResource("side")]
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -356.0
+offset_right = -1.333
+opponent = true
+
+[node name="BattleBlackout" type="ColorRect" parent="."]
+visible = false
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -218.0
+offset_bottom = 229.0
+color = Color(0, 0, 0, 1)
+mouse_filter = 2
+
+[node name="DesktopHitRegion" type="Node" parent="." node_paths=PackedStringArray("player","enemy","strip","battle_info","notice","amount","light","blackout")]
+script = ExtResource("hit")
+player = NodePath("../Battlefield/Actors/Player/Avatar")
+enemy = NodePath("../Battlefield/Actors/Enemy/Avatar")
+strip = NodePath("../Battlefield/Terrain/Strip")
+battle_info = NodePath("../BattleInfo")
+notice = NodePath("../EncounterNotice")
+amount = NodePath("../Battlefield/AttackPlayback/FloatingText/Amount")
+light = NodePath("../ResultNotice/Light")
+blackout = NodePath("../BattleBlackout")

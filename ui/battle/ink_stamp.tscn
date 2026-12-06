@@ -1,0 +1,9 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://ui/battle/ink_stamp.gd" id="stamp"]
+
+[node name="InkStamp" type="Sprite2D"]
+visible = false
+centered = false
+region_enabled = true
+region_filter_clip_enabled = true
+script = ExtResource("stamp")

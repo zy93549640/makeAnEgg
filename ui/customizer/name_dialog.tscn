@@ -1,0 +1,66 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://ui/customizer/name_dialog.gd" id="dialog"]
+[ext_resource type="PackedScene" path="res://ui/customizer/action_button.tscn" id="button"]
+
+[node name="NameDialog" type="Control"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 0
+script = ExtResource("dialog")
+
+[node name="Card" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+offset_right = 464
+offset_bottom = 246
+
+[node name="Inset" type="MarginContainer" parent="Card"]
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_bottom = 18
+
+[node name="Fields" type="VBoxContainer" parent="Card/Inset"]
+alignment = 1
+theme_override_constants/separation = 6
+
+[node name="Title" type="Label" parent="Card/Inset/Fields"]
+theme_type_variation = &"PartTitle"
+text = "给泥人起个名字"
+
+[node name="NameRow" type="HBoxContainer" parent="Card/Inset/Fields"]
+theme_override_constants/separation = 12
+
+[node name="NameInput" type="LineEdit" parent="Card/Inset/Fields/NameRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 55)
+size_flags_horizontal = 3
+placeholder_text = "输入名字"
+theme_override_colors/font_color = Color(0.25,0.22,0.17,1)
+theme_override_colors/font_placeholder_color = Color(0.45,0.40,0.34,1)
+theme_override_colors/caret_color = Color(0.25,0.22,0.17,1)
+
+[node name="RandomName" parent="Card/Inset/Fields/NameRow" instance=ExtResource("button")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(84, 55)
+size_flags_horizontal = 0
+theme_type_variation = &"SmallButton"
+text = "随机"
+
+[node name="Message" type="Label" parent="Card/Inset/Fields"]
+unique_name_in_owner = true
+theme_type_variation = &"SmallLabel"
+theme_override_colors/font_color = Color(0.53,0.23,0.15,1)
+
+[node name="Actions" type="HBoxContainer" parent="Card/Inset/Fields"]
+theme_override_constants/separation = 14
+
+[node name="Back" parent="Card/Inset/Fields/Actions" instance=ExtResource("button")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 58)
+text = "返回"
+
+[node name="Accept" parent="Card/Inset/Fields/Actions" instance=ExtResource("button")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 58)
+theme_type_variation = &"ConfirmButton"
+text = "确定"

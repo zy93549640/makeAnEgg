@@ -1,0 +1,55 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://ui/customizer/part_row.gd" id="row"]
+[ext_resource type="Theme" path="res://ui/customizer/customizer_theme.tres" id="theme"]
+[ext_resource type="PackedScene" path="res://ui/customizer/step_button.tscn" id="step"]
+
+[node name="PartRow" type="HBoxContainer"]
+custom_minimum_size = Vector2(0, 84)
+theme = ExtResource("theme")
+theme_override_constants/separation = 6
+script = ExtResource("row")
+
+[node name="Caption" type="Label" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(104, 0)
+theme_type_variation = &"PartTitle"
+text = "衣服"
+
+[node name="Previous" parent="." instance=ExtResource("step")]
+unique_name_in_owner = true
+tooltip_text = "上一款"
+
+[node name="StyleName" type="Label" parent="."]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+horizontal_alignment = 1
+text = "交领白袍"
+
+[node name="Next" parent="." instance=ExtResource("step")]
+unique_name_in_owner = true
+forward = true
+tooltip_text = "下一款"
+
+[node name="Spacer" type="Control" parent="."]
+custom_minimum_size = Vector2(14, 0)
+mouse_filter = 2
+
+[node name="Swatch" type="Button" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(53, 53)
+size_flags_vertical = 4
+theme_type_variation = &"SwatchButton"
+
+[node name="Ink" type="Panel" parent="Swatch"]
+unique_name_in_owner = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 7
+offset_top = 7
+offset_right = -7
+offset_bottom = -7
+mouse_filter = 2
+theme_type_variation = &"InkWell"

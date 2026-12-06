@@ -1,0 +1,277 @@
+[gd_resource type="Theme" format=3]
+[ext_resource type="SystemFont" path="res://ui/customizer/ui_font.tres" id="font"]
+
+[ext_resource type="Texture2D" path="res://assets/ui/panel_001.png" id="plate"]
+
+[sub_resource type="StyleBoxEmpty" id="empty"]
+
+[sub_resource type="StyleBoxTexture" id="paper"]
+texture = ExtResource("plate")
+texture_margin_left = 15.0
+expand_margin_left = 2.0
+content_margin_left = 2.0
+texture_margin_top = 15.0
+expand_margin_top = 2.0
+content_margin_top = 2.0
+texture_margin_right = 15.0
+expand_margin_right = 2.0
+content_margin_right = 2.0
+texture_margin_bottom = 15.0
+expand_margin_bottom = 2.0
+content_margin_bottom = 2.0
+modulate_color = Color(0.96471, 0.93725, 0.87451, 1)
+
+[sub_resource type="StyleBoxTexture" id="normal"]
+texture = ExtResource("plate")
+texture_margin_left = 15.0
+expand_margin_left = 2.0
+content_margin_left = 2.0
+texture_margin_top = 15.0
+expand_margin_top = 2.0
+content_margin_top = 2.0
+texture_margin_right = 15.0
+expand_margin_right = 2.0
+content_margin_right = 2.0
+texture_margin_bottom = 15.0
+expand_margin_bottom = 2.0
+content_margin_bottom = 2.0
+modulate_color = Color(0.96471, 0.93725, 0.87451, 1)
+
+[sub_resource type="StyleBoxTexture" id="green"]
+texture = ExtResource("plate")
+texture_margin_left = 15.0
+expand_margin_left = 2.0
+content_margin_left = 2.0
+texture_margin_top = 15.0
+expand_margin_top = 2.0
+content_margin_top = 2.0
+texture_margin_right = 15.0
+expand_margin_right = 2.0
+content_margin_right = 2.0
+texture_margin_bottom = 15.0
+expand_margin_bottom = 2.0
+content_margin_bottom = 2.0
+modulate_color = Color(0.25490, 0.40000, 0.31373, 1)
+
+[sub_resource type="StyleBoxTexture" id="hover"]
+texture = ExtResource("plate")
+texture_margin_left = 15.0
+expand_margin_left = 2.0
+content_margin_left = 2.0
+texture_margin_top = 15.0
+expand_margin_top = 2.0
+content_margin_top = 2.0
+texture_margin_right = 15.0
+expand_margin_right = 2.0
+content_margin_right = 2.0
+texture_margin_bottom = 15.0
+expand_margin_bottom = 2.0
+content_margin_bottom = 2.0
+modulate_color = Color(0.92549, 0.88235, 0.79608, 1)
+
+[sub_resource type="StyleBoxTexture" id="greenhover"]
+texture = ExtResource("plate")
+texture_margin_left = 15.0
+expand_margin_left = 2.0
+content_margin_left = 2.0
+texture_margin_top = 15.0
+expand_margin_top = 2.0
+content_margin_top = 2.0
+texture_margin_right = 15.0
+expand_margin_right = 2.0
+content_margin_right = 2.0
+texture_margin_bottom = 15.0
+expand_margin_bottom = 2.0
+content_margin_bottom = 2.0
+modulate_color = Color(0.30588, 0.46667, 0.37255, 1)
+
+[sub_resource type="StyleBoxTexture" id="pressed"]
+texture = ExtResource("plate")
+texture_margin_left = 15.0
+expand_margin_left = 2.0
+content_margin_left = 2.0
+texture_margin_top = 15.0
+expand_margin_top = 2.0
+content_margin_top = 2.0
+texture_margin_right = 15.0
+expand_margin_right = 2.0
+content_margin_right = 2.0
+texture_margin_bottom = 15.0
+expand_margin_bottom = 2.0
+content_margin_bottom = 2.0
+modulate_color = Color(0.89020, 0.83137, 0.71373, 1)
+
+[sub_resource type="StyleBoxTexture" id="greenpressed"]
+texture = ExtResource("plate")
+texture_margin_left = 15.0
+expand_margin_left = 2.0
+content_margin_left = 2.0
+texture_margin_top = 15.0
+expand_margin_top = 2.0
+content_margin_top = 2.0
+texture_margin_right = 15.0
+expand_margin_right = 2.0
+content_margin_right = 2.0
+texture_margin_bottom = 15.0
+expand_margin_bottom = 2.0
+content_margin_bottom = 2.0
+modulate_color = Color(0.21176, 0.34118, 0.25882, 1)
+
+[sub_resource type="StyleBoxTexture" id="swatch"]
+texture = ExtResource("plate")
+expand_margin_left = 4.0
+content_margin_left = 2.0
+expand_margin_top = 4.0
+content_margin_top = 2.0
+expand_margin_right = 4.0
+content_margin_right = 2.0
+expand_margin_bottom = 4.0
+content_margin_bottom = 2.0
+modulate_color = Color(1.00000, 0.97647, 0.92549, 1)
+
+[sub_resource type="StyleBoxTexture" id="ink"]
+texture = ExtResource("plate")
+expand_margin_left = 3.0
+content_margin_left = 0.0
+expand_margin_top = 3.0
+content_margin_top = 0.0
+expand_margin_right = 3.0
+content_margin_right = 0.0
+expand_margin_bottom = 3.0
+content_margin_bottom = 0.0
+modulate_color = Color(1.00000, 1.00000, 1.00000, 1)
+
+[sub_resource type="StyleBoxTexture" id="popup"]
+texture = ExtResource("plate")
+texture_margin_left = 15.0
+expand_margin_left = 2.0
+content_margin_left = 2.0
+texture_margin_top = 15.0
+expand_margin_top = 2.0
+content_margin_top = 2.0
+texture_margin_right = 15.0
+expand_margin_right = 2.0
+content_margin_right = 2.0
+texture_margin_bottom = 15.0
+expand_margin_bottom = 2.0
+content_margin_bottom = 2.0
+modulate_color = Color(1.00000, 0.97647, 0.92941, 1)
+
+[sub_resource type="StyleBoxTexture" id="field"]
+texture = ExtResource("plate")
+texture_margin_left = 15.0
+expand_margin_left = 2.0
+content_margin_left = 12.0
+texture_margin_top = 15.0
+expand_margin_top = 2.0
+content_margin_top = 2.0
+texture_margin_right = 15.0
+expand_margin_right = 2.0
+content_margin_right = 12.0
+texture_margin_bottom = 15.0
+expand_margin_bottom = 2.0
+content_margin_bottom = 2.0
+modulate_color = Color(1.00000, 0.98039, 0.94118, 1)
+
+[sub_resource type="StyleBoxTexture" id="field_focus"]
+texture = ExtResource("plate")
+texture_margin_left = 15.0
+expand_margin_left = 2.0
+content_margin_left = 2.0
+texture_margin_top = 15.0
+expand_margin_top = 2.0
+content_margin_top = 2.0
+texture_margin_right = 15.0
+expand_margin_right = 2.0
+content_margin_right = 2.0
+texture_margin_bottom = 15.0
+expand_margin_bottom = 2.0
+content_margin_bottom = 2.0
+modulate_color = Color(0.38824, 0.57255, 0.47843, 0.18)
+
+[sub_resource type="StyleBoxTexture" id="disabled"]
+texture = ExtResource("plate")
+texture_margin_left = 15.0
+expand_margin_left = 2.0
+content_margin_left = 2.0
+texture_margin_top = 15.0
+expand_margin_top = 2.0
+content_margin_top = 2.0
+texture_margin_right = 15.0
+expand_margin_right = 2.0
+content_margin_right = 2.0
+texture_margin_bottom = 15.0
+expand_margin_bottom = 2.0
+content_margin_bottom = 2.0
+modulate_color = Color(0.85882, 0.83922, 0.79216, 1)
+
+[sub_resource type="StyleBoxTexture" id="greendisabled"]
+texture = ExtResource("plate")
+texture_margin_left = 15.0
+expand_margin_left = 2.0
+content_margin_left = 2.0
+texture_margin_top = 15.0
+expand_margin_top = 2.0
+content_margin_top = 2.0
+texture_margin_right = 15.0
+expand_margin_right = 2.0
+content_margin_right = 2.0
+texture_margin_bottom = 15.0
+expand_margin_bottom = 2.0
+content_margin_bottom = 2.0
+modulate_color = Color(0.26275, 0.38039, 0.29804, 1)
+
+[sub_resource type="StyleBoxLine" id="line"]
+color = Color(0.85490, 0.80784, 0.71373, 1.00000)
+thickness = 2
+
+[resource]
+default_font = ExtResource("font")
+default_font_size = 28
+Label/colors/font_color = Color(0.25098, 0.21961, 0.17255, 1.00000)
+Button/font_sizes/font_size = 32
+SmallButton/base_type = &"Button"
+SmallButton/font_sizes/font_size = 24
+SmallLabel/base_type = &"Label"
+SmallLabel/font_sizes/font_size = 24
+TooltipLabel/font_sizes/font_size = 24
+Button/colors/font_color = Color(0.39216, 0.32941, 0.24314, 1.00000)
+Button/colors/font_hover_color = Color(0.39216, 0.32941, 0.24314, 1.00000)
+Button/colors/font_pressed_color = Color(0.39216, 0.32941, 0.24314, 1.00000)
+Button/colors/font_focus_color = Color(0.39216, 0.32941, 0.24314, 1.00000)
+Button/styles/normal = SubResource("normal")
+Button/styles/disabled = SubResource("disabled")
+Button/styles/focus = SubResource("field_focus")
+Button/styles/hover = SubResource("hover")
+Button/styles/pressed = SubResource("pressed")
+ConfirmButton/base_type = &"Button"
+ArrowButton/base_type = &"Button"
+SwatchButton/base_type = &"Button"
+ConfirmButton/styles/normal = SubResource("green")
+ConfirmButton/styles/disabled = SubResource("greendisabled")
+ArrowButton/styles/normal = SubResource("empty")
+ArrowButton/styles/disabled = SubResource("empty")
+SwatchButton/styles/normal = SubResource("swatch")
+SwatchButton/styles/disabled = SubResource("swatch")
+ConfirmButton/styles/hover = SubResource("greenhover")
+ArrowButton/styles/hover = SubResource("empty")
+SwatchButton/styles/hover = SubResource("swatch")
+ConfirmButton/styles/pressed = SubResource("greenpressed")
+ArrowButton/styles/pressed = SubResource("empty")
+SwatchButton/styles/pressed = SubResource("swatch")
+ConfirmButton/colors/font_color = Color(1.00000, 0.95686, 0.87451, 1.00000)
+ConfirmButton/colors/font_hover_color = Color(1.00000, 0.95686, 0.87451, 1.00000)
+ConfirmButton/colors/font_pressed_color = Color(1.00000, 0.95686, 0.87451, 1.00000)
+ConfirmButton/colors/font_focus_color = Color(1.00000, 0.95686, 0.87451, 1.00000)
+PanelContainer/styles/panel = SubResource("paper")
+HSeparator/styles/separator = SubResource("line")
+HSeparator/constants/separation = 2
+InkWell/base_type = &"Panel"
+InkWell/styles/panel = SubResource("ink")
+ColorPopup/base_type = &"Panel"
+ColorPopup/styles/panel = SubResource("popup")
+PartTitle/base_type = &"Label"
+PartTitle/font_sizes/font_size = 32
+
+LineEdit/styles/normal = SubResource("field")
+LineEdit/styles/focus = SubResource("field_focus")

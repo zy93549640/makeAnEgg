@@ -1,0 +1,196 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/battle/forecast_side.gd" id="code"]
+[ext_resource type="Texture2D" path="res://assets/ui/panel_001.png" id="paper"]
+[ext_resource type="Texture2D" path="res://assets/battle/weapon_001.png" id="sword"]
+[ext_resource type="SystemFont" path="res://ui/customizer/ui_font.tres" id="font"]
+
+[sub_resource type="FontVariation" id="medium"]
+base_font = ExtResource("font")
+variation_embolden = 0.42
+
+[sub_resource type="StyleBoxTexture" id="frame"]
+texture = ExtResource("paper")
+texture_margin_left = 15.0
+texture_margin_top = 15.0
+texture_margin_right = 15.0
+texture_margin_bottom = 15.0
+
+[sub_resource type="Theme" id="forecast_theme"]
+Panel/styles/panel = SubResource("frame")
+ForecastCaption/base_type = &"Label"
+ForecastCaption/font_sizes/font_size = 20
+ForecastCaption/colors/font_color = Color(0.3922, 0.3294, 0.2588, 1)
+ForecastValue/base_type = &"Label"
+ForecastValue/font_sizes/font_size = 21
+ForecastValue/fonts/font = SubResource("medium")
+ForecastTitle/base_type = &"Label"
+ForecastTitle/font_sizes/font_size = 28
+ForecastTitle/fonts/font = SubResource("medium")
+
+[node name="ForecastSide" type="Control"]
+custom_minimum_size = Vector2(354, 141)
+mouse_filter = 2
+theme = SubResource("forecast_theme")
+script = ExtResource("code")
+
+[node name="TopRow" type="HBoxContainer" parent="."]
+anchor_right = 1.0
+offset_bottom = 86.667
+theme_override_constants/separation = 1
+mouse_filter = 2
+
+[node name="StatsSlot" type="Control" parent="TopRow"]
+layout_direction = 2
+custom_minimum_size = Vector2(119, 86.667)
+mouse_filter = 2
+
+[node name="Stats" type="Panel" parent="TopRow/StatsSlot"]
+unique_name_in_owner = true
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 0
+
+[node name="CenteredStats" type="VBoxContainer" parent="TopRow/StatsSlot/Stats"]
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_right = 102.0
+alignment = 1
+mouse_filter = 2
+
+[node name="StatsGrid" type="GridContainer" parent="TopRow/StatsSlot/Stats/CenteredStats"]
+columns = 2
+theme_override_constants/h_separation = 1
+theme_override_constants/v_separation = 0
+mouse_filter = 2
+
+[node name="HitCaption" type="Label" parent="TopRow/StatsSlot/Stats/CenteredStats/StatsGrid"]
+unique_name_in_owner = true
+theme_type_variation = &"ForecastCaption"
+text = "命中"
+mouse_filter = 2
+
+[node name="Hit" type="Label" parent="TopRow/StatsSlot/Stats/CenteredStats/StatsGrid"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+theme_type_variation = &"ForecastValue"
+text = "0"
+horizontal_alignment = 2
+mouse_filter = 2
+
+[node name="DamageCaption" type="Label" parent="TopRow/StatsSlot/Stats/CenteredStats/StatsGrid"]
+unique_name_in_owner = true
+theme_type_variation = &"ForecastCaption"
+text = "伤害"
+mouse_filter = 2
+
+[node name="Damage" type="Label" parent="TopRow/StatsSlot/Stats/CenteredStats/StatsGrid"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+theme_type_variation = &"ForecastValue"
+text = "0"
+horizontal_alignment = 2
+mouse_filter = 2
+
+[node name="CriticalCaption" type="Label" parent="TopRow/StatsSlot/Stats/CenteredStats/StatsGrid"]
+unique_name_in_owner = true
+theme_type_variation = &"ForecastCaption"
+text = "会心"
+mouse_filter = 2
+
+[node name="Critical" type="Label" parent="TopRow/StatsSlot/Stats/CenteredStats/StatsGrid"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+theme_type_variation = &"ForecastValue"
+text = "0"
+horizontal_alignment = 2
+mouse_filter = 2
+
+[node name="WeaponSlot" type="Control" parent="TopRow"]
+layout_direction = 2
+custom_minimum_size = Vector2(0, 66.667)
+size_flags_horizontal = 3
+size_flags_vertical = 8
+mouse_filter = 2
+
+[node name="Weapon" type="Panel" parent="TopRow/WeaponSlot"]
+unique_name_in_owner = true
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 0
+
+[node name="Equipment" type="HBoxContainer" parent="TopRow/WeaponSlot/Weapon"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+alignment = 1
+theme_override_constants/separation = 10
+mouse_filter = 2
+
+[node name="WeaponIcon" type="TextureRect" parent="TopRow/WeaponSlot/Weapon/Equipment"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(43, 43)
+size_flags_vertical = 4
+expand_mode = 1
+stretch_mode = 5
+texture = ExtResource("sword")
+mouse_filter = 2
+
+[node name="WeaponName" type="Label" parent="TopRow/WeaponSlot/Weapon/Equipment"]
+unique_name_in_owner = true
+theme_type_variation = &"ForecastTitle"
+text = "铁剑"
+mouse_filter = 2
+
+[node name="HealthSlot" type="Control" parent="."]
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -53.333
+mouse_filter = 2
+
+[node name="Health" type="Panel" parent="HealthSlot"]
+unique_name_in_owner = true
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 0
+
+[node name="HealthRow" type="HBoxContainer" parent="HealthSlot/Health"]
+unique_name_in_owner = true
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 13.333
+offset_right = -14.667
+theme_override_constants/separation = 4
+mouse_filter = 2
+
+[node name="CurrentHP" type="Label" parent="HealthSlot/Health/HealthRow"]
+unique_name_in_owner = true
+layout_direction = 2
+custom_minimum_size = Vector2(45.333, 0)
+theme_type_variation = &"ForecastTitle"
+text = "0"
+mouse_filter = 2
+
+[node name="GaugeSlot" type="Control" parent="HealthSlot/Health/HealthRow"]
+unique_name_in_owner = true
+layout_direction = 2
+custom_minimum_size = Vector2(0, 20)
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+
+[node name="Gauge" type="TextureProgressBar" parent="HealthSlot/Health/HealthRow/GaugeSlot"]
+unique_name_in_owner = true
+layout_direction = 2
+scale = Vector2(0.6, 0.6)
+nine_patch_stretch = true
+stretch_margin_left = 15
+stretch_margin_top = 15
+stretch_margin_right = 15
+stretch_margin_bottom = 15
+texture_under = ExtResource("paper")
+texture_progress = ExtResource("paper")
+tint_under = Color(0.86, 0.83, 0.76, 1)
+step = 0.0
+value = 100.0
+mouse_filter = 2

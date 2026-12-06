@@ -1,0 +1,170 @@
+{
+  "parameters": {
+    "version": 1,
+    "initial_step": 1,
+    "aptitude_step": 5,
+    "primary": 2.5,
+    "secondary": 1.6,
+    "weak": 0.3,
+    "normal": 1,
+    "initial_noise_min": 0.75,
+    "initial_noise_max": 1.25,
+    "aptitude_noise_min": 0.5,
+    "aptitude_noise_max": 1.5,
+    "inheritance": 0.6
+  },
+  "attributes": [
+    {
+      "id": "hp",
+      "label": "气血",
+      "initial": [
+        16,
+        26
+      ],
+      "aptitude": [
+        25,
+        65
+      ]
+    },
+    {
+      "id": "strength",
+      "label": "力量",
+      "initial": [
+        0,
+        12
+      ],
+      "aptitude": [
+        0,
+        65
+      ]
+    },
+    {
+      "id": "spirit",
+      "label": "灵力",
+      "initial": [
+        0,
+        12
+      ],
+      "aptitude": [
+        0,
+        65
+      ]
+    },
+    {
+      "id": "technique",
+      "label": "技巧",
+      "initial": [
+        3,
+        12
+      ],
+      "aptitude": [
+        15,
+        65
+      ]
+    },
+    {
+      "id": "agility",
+      "label": "敏捷",
+      "initial": [
+        3,
+        12
+      ],
+      "aptitude": [
+        15,
+        65
+      ]
+    },
+    {
+      "id": "fortune",
+      "label": "气运",
+      "initial": [
+        2,
+        12
+      ],
+      "aptitude": [
+        10,
+        65
+      ]
+    },
+    {
+      "id": "defense",
+      "label": "防御",
+      "initial": [
+        2,
+        12
+      ],
+      "aptitude": [
+        10,
+        60
+      ]
+    },
+    {
+      "id": "spell_defense",
+      "label": "法防",
+      "initial": [
+        2,
+        12
+      ],
+      "aptitude": [
+        10,
+        60
+      ]
+    }
+  ],
+  "budgets": {
+    "initial": [
+      {
+        "low": 55,
+        "high": 59,
+        "chance": 10
+      },
+      {
+        "low": 60,
+        "high": 64,
+        "chance": 30
+      },
+      {
+        "low": 65,
+        "high": 69,
+        "chance": 40
+      },
+      {
+        "low": 70,
+        "high": 74,
+        "chance": 18
+      },
+      {
+        "low": 75,
+        "high": 75,
+        "chance": 2
+      }
+    ],
+    "aptitude": [
+      {
+        "low": 220,
+        "high": 240,
+        "chance": 5
+      },
+      {
+        "low": 245,
+        "high": 265,
+        "chance": 25
+      },
+      {
+        "low": 270,
+        "high": 290,
+        "chance": 45
+      },
+      {
+        "low": 295,
+        "high": 315,
+        "chance": 20
+      },
+      {
+        "low": 320,
+        "high": 340,
+        "chance": 5
+      }
+    ]
+  }
+}

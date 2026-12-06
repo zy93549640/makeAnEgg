@@ -1,0 +1,152 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://ui/battle/iron_sword.gd" id="motion"]
+
+[ext_resource type="Script" path="res://ui/battle/moon_echoes.gd" id="echoes"]
+[ext_resource type="Shader" path="res://ui/battle/moon_echo.gdshader" id="wash"]
+
+[ext_resource type="Script" path="res://ui/battle/hit_reaction_style.gd" id="hit_style"]
+[ext_resource type="Resource" path="res://assets/battle/iron_sword/iron_sword_001.res" id="clip1"]
+[ext_resource type="Resource" path="res://assets/battle/iron_sword/iron_sword_002.res" id="clip2"]
+
+[ext_resource type="Script" path="res://ui/battle/attack_motion.gd" id="attack_motion"]
+
+[ext_resource type="PackedScene" path="res://ui/battle/ink_stamp.tscn" id="stamp"]
+[ext_resource type="Shader" path="res://ui/battle/ink_density.gdshader" id="density"]
+[ext_resource type="Resource" path="res://assets/battle/iron_sword/ink_blade_001.res" id="blade"]
+[ext_resource type="Resource" path="res://assets/battle/iron_sword/ink_trail_001.res" id="trail"]
+[ext_resource type="Resource" path="res://assets/battle/iron_sword/ink_slash_001.res" id="slash"]
+[ext_resource type="Resource" path="res://assets/battle/iron_sword/ink_impact_001.res" id="impact"]
+[ext_resource type="Resource" path="res://assets/battle/iron_sword/ink_moon_002.res" id="moon"]
+[ext_resource type="Resource" path="res://assets/battle/iron_sword/ink_slash_002.res" id="cut"]
+[ext_resource type="Resource" path="res://assets/battle/iron_sword/ink_lane_001.res" id="lane"]
+[ext_resource type="Resource" path="res://assets/battle/iron_sword/ink_absorb_001.res" id="gather"]
+[ext_resource type="Resource" path="res://assets/battle/iron_sword/ink_pass_001.res" id="pass"]
+[ext_resource type="Resource" path="res://assets/battle/iron_sword/ink_fleck_001.res" id="flecks"]
+
+[sub_resource type="ShaderMaterial" id="moon_wash"]
+shader = ExtResource("density")
+shader_parameter/density = 0.78125
+
+[sub_resource type="Resource" id="rising_cut"]
+script = ExtResource("attack_motion")
+move_id = "rising_cut"
+duration = 1.0
+contact_time = 0.46
+hitstop = 0.08
+contact_offset = Vector2(-47.5, -10.5)
+strike_degrees = -56.0
+
+[sub_resource type="Resource" id="moon_cut"]
+script = ExtResource("attack_motion")
+move_id = "five_shadow_moon"
+duration = 2.0
+contact_time = 1.10
+hitstop = 0.14
+contact_offset = Vector2(-52, -11)
+strike_degrees = 40.5
+
+[sub_resource type="Resource" id="reaction1"]
+script = ExtResource("hit_style")
+clip = ExtResource("clip1")
+impact_atlas = ExtResource("impact")
+
+[sub_resource type="Resource" id="reaction2"]
+script = ExtResource("hit_style")
+clip = ExtResource("clip2")
+impact_atlas = ExtResource("impact")
+impact_material = SubResource("moon_wash")
+fleck_atlas = ExtResource("flecks")
+foreground_target = true
+
+[sub_resource type="ShaderMaterial" id="ink_shadow"]
+shader = ExtResource("wash")
+
+[node name="IronSword" type="Node2D"]
+visible = false
+script = ExtResource("motion")
+normal_motion = SubResource("rising_cut")
+critical_motion = SubResource("moon_cut")
+normal_reaction = SubResource("reaction1")
+critical_reaction = SubResource("reaction2")
+
+[node name="Trail" parent="." instance=ExtResource("stamp")]
+z_index = 1
+atlas = ExtResource("trail")
+
+[node name="Slash" parent="." instance=ExtResource("stamp")]
+z_index = 1
+atlas = ExtResource("slash")
+
+[node name="Blade" parent="." instance=ExtResource("stamp")]
+z_index = 3
+atlas = ExtResource("blade")
+
+[node name="Critical" type="Node2D" parent="."]
+visible = false
+
+[node name="LongTrail" parent="Critical" instance=ExtResource("stamp")]
+z_index = 0
+atlas = ExtResource("lane")
+
+[node name="Moon" parent="Critical" instance=ExtResource("stamp")]
+z_index = 0
+atlas = ExtResource("moon")
+
+[node name="InkThreads" parent="Critical" instance=ExtResource("stamp")]
+z_index = 0
+atlas = ExtResource("gather")
+
+[node name="PassThrough" parent="Critical" instance=ExtResource("stamp")]
+z_index = 0
+atlas = ExtResource("pass")
+
+[node name="DiagonalCut" parent="Critical" instance=ExtResource("stamp")]
+z_index = 0
+atlas = ExtResource("cut")
+
+[node name="SwordCharge" parent="Critical" instance=ExtResource("stamp")]
+z_index = 3
+atlas = ExtResource("gather")
+
+[node name="EchoBlades" type="Node2D" parent="Critical"]
+
+[node name="First" parent="Critical/EchoBlades" instance=ExtResource("stamp")]
+z_index = 0
+atlas = ExtResource("blade")
+
+[node name="Second" parent="Critical/EchoBlades" instance=ExtResource("stamp")]
+z_index = 0
+atlas = ExtResource("blade")
+
+[node name="Third" parent="Critical/EchoBlades" instance=ExtResource("stamp")]
+z_index = 0
+atlas = ExtResource("blade")
+
+[node name="Fourth" parent="Critical/EchoBlades" instance=ExtResource("stamp")]
+z_index = 0
+atlas = ExtResource("blade")
+
+[node name="Echoes" type="Node2D" parent="Critical"]
+script = ExtResource("echoes")
+
+[node name="First" type="MeshInstance2D" parent="Critical/Echoes"]
+visible = false
+material = SubResource("ink_shadow")
+
+[node name="Second" type="MeshInstance2D" parent="Critical/Echoes"]
+visible = false
+material = SubResource("ink_shadow")
+
+[node name="Third" type="MeshInstance2D" parent="Critical/Echoes"]
+visible = false
+material = SubResource("ink_shadow")
+
+[node name="Fourth" type="MeshInstance2D" parent="Critical/Echoes"]
+visible = false
+material = SubResource("ink_shadow")
+
+[node name="Portrait" type="SubViewport" parent="Critical/Echoes"]
+disable_3d = true
+transparent_bg = true
+size = Vector2i(290, 290)
+render_target_update_mode = 0

@@ -1,0 +1,63 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://ui/customizer/avatar.gd" id="code"]
+[ext_resource type="Texture2D" path="res://assets/character/body/body_001.png" id="body"]
+[ext_resource type="Texture2D" path="res://assets/character/face/face_001.png" id="face"]
+[ext_resource type="Texture2D" path="res://assets/character/eye/eye_001.png" id="eye"]
+[ext_resource type="Texture2D" path="res://assets/character/clothing/clothing_001.png" id="clothing"]
+[ext_resource type="Texture2D" path="res://assets/character/hair/hair_001.png" id="hair"]
+
+[node name="Avatar" type="Control"]
+custom_minimum_size = Vector2(290, 290)
+size_flags_horizontal = 4
+mouse_filter = 2
+script = ExtResource("code")
+
+[node name="body" type="TextureRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("body")
+
+[node name="face" type="TextureRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("face")
+
+[node name="eye" type="TextureRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("eye")
+
+[node name="clothing" type="TextureRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("clothing")
+
+[node name="hair" type="TextureRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("hair")

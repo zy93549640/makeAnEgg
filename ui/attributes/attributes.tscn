@@ -1,0 +1,80 @@
+[gd_scene format=3]
+[ext_resource type="PackedScene" path="res://ui/attributes/attribute_row.tscn" id="row"]
+[ext_resource type="PackedScene" path="res://ui/customizer/action_button.tscn" id="button"]
+[ext_resource type="Script" path="res://ui/attributes/attributes.gd" id="code"]
+[ext_resource type="PackedScene" path="res://ui/components/hover_hint.tscn" id="hint"]
+
+[node name="Attributes" type="VBoxContainer"]
+mouse_filter = 2
+theme_override_constants/separation = 0
+script = ExtResource("code")
+
+[node name="Header" type="HBoxContainer" parent="."]
+custom_minimum_size = Vector2(0, 51)
+theme_override_constants/separation = 11
+mouse_filter = 2
+
+[node name="Attribute" type="Label" parent="Header"]
+custom_minimum_size = Vector2(90, 0)
+theme_type_variation = &"SmallLabel"
+text = "属性"
+
+[node name="Initial" type="Label" parent="Header"]
+custom_minimum_size = Vector2(87, 0)
+theme_type_variation = &"SmallLabel"
+horizontal_alignment = 1
+text = "初始值"
+
+[node name="Inset" type="Control" parent="Header"]
+mouse_filter = 2
+
+[node name="Aptitude" type="Label" parent="Header"]
+size_flags_horizontal = 3
+theme_type_variation = &"SmallLabel"
+text = "个人资质"
+
+[node name="Reroll" parent="Header" instance=ExtResource("button")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 40)
+size_flags_horizontal = 0
+size_flags_vertical = 4
+theme_type_variation = &"SmallButton"
+text = "随机"
+
+[node name="HeaderRule" type="ColorRect" parent="."]
+custom_minimum_size = Vector2(0, 1)
+mouse_filter = 2
+color = Color(0.737, 0.678, 0.565, 1)
+
+[node name="StatRows" type="VBoxContainer" parent="."]
+unique_name_in_owner = true
+theme_override_constants/separation = 0
+mouse_filter = 2
+
+[node name="Hp" parent="StatRows" instance=ExtResource("row")]
+stat_id = &"hp"
+
+[node name="Strength" parent="StatRows" instance=ExtResource("row")]
+stat_id = &"strength"
+
+[node name="Spirit" parent="StatRows" instance=ExtResource("row")]
+stat_id = &"spirit"
+
+[node name="Defense" parent="StatRows" instance=ExtResource("row")]
+stat_id = &"defense"
+
+[node name="SpellDefense" parent="StatRows" instance=ExtResource("row")]
+stat_id = &"spell_defense"
+
+[node name="Technique" parent="StatRows" instance=ExtResource("row")]
+stat_id = &"technique"
+
+[node name="Agility" parent="StatRows" instance=ExtResource("row")]
+stat_id = &"agility"
+
+[node name="Fortune" parent="StatRows" instance=ExtResource("row")]
+stat_id = &"fortune"
+last = true
+
+[node name="HoverHint" parent="." node_paths=PackedStringArray("bounds") instance=ExtResource("hint")]
+bounds = NodePath("..")

@@ -1,0 +1,30 @@
+[gd_scene format=3]
+[ext_resource type="PackedScene" path="res://ui/battle/ink_stamp.tscn" id="stamp"]
+
+[node name="ContactInk" type="Node2D"]
+
+[node name="Impact" parent="." instance=ExtResource("stamp")]
+z_as_relative = false
+z_index = 3
+
+[node name="Flecks" parent="." instance=ExtResource("stamp")]
+z_as_relative = false
+z_index = 3
+
+[node name="CriticalSpark" type="Node2D" parent="."]
+visible = false
+
+[node name="Upper" type="Polygon2D" parent="CriticalSpark"]
+polygon = PackedVector2Array(3, 0, 9.6, -1.8, 20, 0, 9.6, 1.2)
+rotation = 3.82227
+color = Color(0.8784, 0.6392, 0.2510, 1)
+
+[node name="Middle" type="Polygon2D" parent="CriticalSpark"]
+polygon = PackedVector2Array(3, 0, 5.76, -1.8, 12, 0, 5.76, 1.2)
+rotation = 3.14159
+color = Color(0.7843, 0.5412, 0.2118, 1)
+
+[node name="Lower" type="Polygon2D" parent="CriticalSpark"]
+polygon = PackedVector2Array(3, 0, 7.68, -1.8, 16, 0, 7.68, 1.2)
+rotation = 2.35619
+color = Color(0.8784, 0.6392, 0.2510, 1)

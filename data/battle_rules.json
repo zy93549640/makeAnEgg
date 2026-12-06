@@ -1,0 +1,5 @@
+{
+  "max_rounds": 10,
+  "base_first_chance": 50,
+  "follow_up_agility_gap": 5
+}

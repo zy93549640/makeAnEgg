@@ -1,0 +1,119 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://ui/customizer/customizer.gd" id="code"]
+[ext_resource type="PackedScene" path="res://ui/customizer/part_row.tscn" id="row"]
+[ext_resource type="PackedScene" path="res://ui/customizer/portrait.tscn" id="portrait"]
+[ext_resource type="PackedScene" path="res://ui/customizer/palette.tscn" id="picker"]
+[ext_resource type="Theme" path="res://ui/customizer/customizer_theme.tres" id="theme"]
+[ext_resource type="Script" path="res://ui/customizer/hit_region.gd" id="hit_region"]
+[ext_resource type="PackedScene" path="res://ui/customizer/action_button.tscn" id="action"]
+
+[ext_resource type="PackedScene" path="res://ui/attributes/attributes.tscn" id="attributes"]
+[ext_resource type="PackedScene" path="res://ui/customizer/name_dialog.tscn" id="name"]
+
+[node name="Customizer" type="Control"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("theme")
+script = ExtResource("code")
+
+[node name="Content" type="VBoxContainer" parent="."]
+unique_name_in_owner = true
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -328
+offset_right = 328
+offset_top = -423
+offset_bottom = 469
+theme_override_constants/separation = 0
+mouse_filter = 2
+
+[node name="Portrait" parent="Content" instance=ExtResource("portrait")]
+
+[node name="PartsPanel" type="PanelContainer" parent="Content"]
+unique_name_in_owner = true
+mouse_filter = 0
+
+[node name="Inset" type="MarginContainer" parent="Content/PartsPanel"]
+theme_override_constants/margin_left = 26
+theme_override_constants/margin_right = 26
+theme_override_constants/margin_top = 11
+theme_override_constants/margin_bottom = 11
+
+[node name="Rows" type="VBoxContainer" parent="Content/PartsPanel/Inset"]
+unique_name_in_owner = true
+theme_override_constants/separation = 0
+
+[node name="Body" parent="Content/PartsPanel/Inset/Rows" instance=ExtResource("row")]
+part = "body"
+
+[node name="Divider1" type="HSeparator" parent="Content/PartsPanel/Inset/Rows"]
+mouse_filter = 2
+
+[node name="Clothing" parent="Content/PartsPanel/Inset/Rows" instance=ExtResource("row")]
+part = "clothing"
+
+[node name="Divider2" type="HSeparator" parent="Content/PartsPanel/Inset/Rows"]
+mouse_filter = 2
+
+[node name="Hair" parent="Content/PartsPanel/Inset/Rows" instance=ExtResource("row")]
+part = "hair"
+
+[node name="Divider3" type="HSeparator" parent="Content/PartsPanel/Inset/Rows"]
+mouse_filter = 2
+
+[node name="Eye" parent="Content/PartsPanel/Inset/Rows" instance=ExtResource("row")]
+part = "eye"
+
+[node name="Divider4" type="HSeparator" parent="Content/PartsPanel/Inset/Rows"]
+mouse_filter = 2
+
+[node name="Face" parent="Content/PartsPanel/Inset/Rows" instance=ExtResource("row")]
+part = "face"
+
+[node name="Attributes" parent="Content/PartsPanel/Inset" node_paths=PackedStringArray("hint_bounds") instance=ExtResource("attributes")]
+unique_name_in_owner = true
+visible = false
+hint_bounds = NodePath("../..")
+
+[node name="ActionGap" type="Control" parent="Content"]
+custom_minimum_size = Vector2(0,28)
+mouse_filter = 2
+
+[node name="ActionInset" type="MarginContainer" parent="Content"]
+unique_name_in_owner = true
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_right = 6
+mouse_filter = 2
+
+[node name="Actions" type="HBoxContainer" parent="Content/ActionInset"]
+theme_override_constants/separation = 22
+mouse_filter = 2
+
+[node name="Randomize" parent="Content/ActionInset/Actions" instance=ExtResource("action")]
+unique_name_in_owner = true
+text = "随机一下"
+
+[node name="Confirm" parent="Content/ActionInset/Actions" instance=ExtResource("action")]
+unique_name_in_owner = true
+text = "下一步"
+theme_type_variation = &"ConfirmButton"
+
+[node name="Palette" parent="." instance=ExtResource("picker")]
+unique_name_in_owner = true
+visible = false
+
+[node name="NameDialog" parent="." instance=ExtResource("name")]
+unique_name_in_owner = true
+visible = false
+
+[node name="DesktopHitRegion" type="Node" parent="." node_paths=PackedStringArray("portrait", "naming_card")]
+unique_name_in_owner = true
+script = ExtResource("hit_region")
+portrait = NodePath("../Content/Portrait")
+naming_card = NodePath("../NameDialog/Card")

@@ -1,0 +1,78 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://ui/customizer/palette.gd" id="code"]
+
+[sub_resource type="Gradient" id="white"]
+offsets = PackedFloat32Array(0,1)
+colors = PackedColorArray(1.00000, 1.00000, 1.00000, 1.00000,1.00000, 1.00000, 1.00000, 0.00000)
+
+[sub_resource type="GradientTexture2D" id="white_texture"]
+gradient = SubResource("white")
+width = 256
+height = 2
+fill_to = Vector2(1, 0)
+
+[sub_resource type="Gradient" id="black"]
+offsets = PackedFloat32Array(0,1)
+colors = PackedColorArray(0.00000, 0.00000, 0.00000, 0.00000,0.00000, 0.00000, 0.00000, 1.00000)
+
+[sub_resource type="GradientTexture2D" id="black_texture"]
+gradient = SubResource("black")
+width = 2
+height = 256
+fill_to = Vector2(0, 1)
+
+[sub_resource type="Gradient" id="hue"]
+offsets = PackedFloat32Array(0,0.16666666666666666,0.3333333333333333,0.5,0.6666666666666666,0.8333333333333334,1)
+colors = PackedColorArray(1.00000, 0.00000, 0.00000, 1.00000,1.00000, 1.00000, 0.00000, 1.00000,0.00000, 1.00000, 0.00000, 1.00000,0.00000, 1.00000, 1.00000, 1.00000,0.00000, 0.00000, 1.00000, 1.00000,1.00000, 0.00000, 1.00000, 1.00000,1.00000, 0.00000, 0.00000, 1.00000)
+
+[sub_resource type="GradientTexture2D" id="hue_texture"]
+gradient = SubResource("hue")
+width = 2
+height = 256
+fill_to = Vector2(0, 1)
+
+[node name="Palette" type="Panel"]
+offset_right = 330
+offset_bottom = 204
+z_index = 5
+theme_type_variation = &"ColorPopup"
+script = ExtResource("code")
+white_wash = SubResource("white_texture")
+black_wash = SubResource("black_texture")
+hue_ramp = SubResource("hue_texture")
+
+[node name="Pointer" type="Polygon2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(300, 1)
+color = Color(1, 0.976, 0.929, 1)
+polygon = PackedVector2Array(-12, 2, 0, -11, 12, 2)
+
+[node name="Edge" type="Line2D" parent="Pointer"]
+points = PackedVector2Array(-12, 1, 0, -11, 12, 1)
+width = 2.0
+default_color = Color(0.675, 0.62, 0.518, 1)
+antialiased = true
+
+[node name="Square" type="Control" parent="."]
+unique_name_in_owner = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 18
+offset_top = 18
+offset_right = -58
+offset_bottom = -18
+mouse_default_cursor_shape = 2
+
+[node name="Hue" type="Control" parent="."]
+unique_name_in_owner = true
+anchor_left = 1
+anchor_right = 1
+anchor_bottom = 1
+offset_left = -40
+offset_right = -18
+offset_top = 18
+offset_bottom = -18
+mouse_default_cursor_shape = 2

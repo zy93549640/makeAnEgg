@@ -1,0 +1,152 @@
+{
+  "body": {
+    "label": "身体",
+    "default_id": "body_001",
+    "styles": [
+      {
+        "id": "body_001",
+        "name": "圆球素体",
+        "tone": "#F7E9D4",
+        "texture": "res://assets/character/body/body_001.png"
+      }
+    ]
+  },
+  "clothing": {
+    "label": "衣服",
+    "default_id": "clothing_001",
+    "styles": [
+      {
+        "id": "clothing_001",
+        "name": "交领白袍",
+        "tone": "#F1EBDD",
+        "texture": "res://assets/character/clothing/clothing_001.png"
+      },
+      {
+        "id": "clothing_007",
+        "name": "陶工围身",
+        "tone": "#F1EBDD",
+        "texture": "res://assets/character/clothing/clothing_007.png",
+        "mask": "res://assets/character/clothing/clothing_mask_007.png"
+      },
+      {
+        "id": "clothing_004",
+        "name": "玄武镇水袍",
+        "tone": "#F1EBDD",
+        "texture": "res://assets/character/clothing/clothing_004.png",
+        "mask": "res://assets/character/clothing/clothing_mask_004.png"
+      },
+      {
+        "id": "clothing_005",
+        "name": "行脚短褐",
+        "tone": "#F1EBDD",
+        "texture": "res://assets/character/clothing/clothing_005.png",
+        "mask": "res://assets/character/clothing/clothing_mask_005.png"
+      }
+    ]
+  },
+  "hair": {
+    "label": "发型",
+    "default_id": "hair_001",
+    "styles": [
+      {
+        "id": "hair_001",
+        "name": "束发髻",
+        "tone": "#302C2A",
+        "texture": "res://assets/character/hair/hair_001.png",
+        "mask": "res://assets/character/hair/hair_mask_001.png",
+        "gray": "res://assets/character/hair/hair_gray_001.png"
+      },
+      {
+        "id": "hair_002",
+        "name": "飞翘短发",
+        "tone": "#302C2A",
+        "texture": "res://assets/character/hair/hair_002.png",
+        "mask": "res://assets/character/hair/hair_mask_002.png",
+        "gray": "res://assets/character/hair/hair_gray_002.png"
+      },
+      {
+        "id": "hair_003",
+        "name": "双丸子髻",
+        "tone": "#302C2A",
+        "texture": "res://assets/character/hair/hair_003.png",
+        "mask": "res://assets/character/hair/hair_mask_003.png",
+        "gray": "res://assets/character/hair/hair_gray_003.png"
+      },
+      {
+        "id": "hair_004",
+        "name": "束带高马尾",
+        "tone": "#302C2A",
+        "texture": "res://assets/character/hair/hair_004.png",
+        "mask": "res://assets/character/hair/hair_mask_004.png",
+        "gray": "res://assets/character/hair/hair_gray_004.png"
+      }
+    ]
+  },
+  "eye": {
+    "label": "眼睛",
+    "default_id": "eye_001",
+    "fixed_random_color": "#201E1C",
+    "styles": [
+      {
+        "id": "eye_001",
+        "name": "豆豆眼",
+        "tone": "#0A0B0B",
+        "texture": "res://assets/character/eye/eye_001.png"
+      },
+      {
+        "id": "eye_002",
+        "name": "弯月笑眼",
+        "tone": "#201E1C",
+        "texture": "res://assets/character/eye/eye_002.png"
+      },
+      {
+        "id": "eye_003",
+        "name": "气鼓斜眼",
+        "tone": "#201E1C",
+        "texture": "res://assets/character/eye/eye_003.png"
+      },
+      {
+        "id": "eye_004",
+        "name": "困倦半睁眼",
+        "tone": "#201E1C",
+        "texture": "res://assets/character/eye/eye_004.png"
+      },
+      {
+        "id": "eye_005",
+        "name": "吃惊圆眼",
+        "tone": "#201E1C",
+        "texture": "res://assets/character/eye/eye_005.png"
+      }
+    ]
+  },
+  "face": {
+    "label": "脸部",
+    "default_id": "face_001",
+    "styles": [
+      {
+        "id": "face_001",
+        "name": "腮红",
+        "tone": "#FDB49A",
+        "texture": "res://assets/character/face/face_001.png"
+      },
+      {
+        "id": "face_002",
+        "name": "雀斑",
+        "tone": "#9B6239",
+        "texture": "res://assets/character/face/face_002.png"
+      },
+      {
+        "id": "face_003",
+        "name": "小虎纹",
+        "tone": "#714E3C",
+        "texture": "res://assets/character/face/face_003.png"
+      },
+      {
+        "id": "face_004",
+        "name": "X 疤",
+        "tone": "#BB7766",
+        "texture": "res://assets/character/face/face_004.png"
+      }
+    ]
+  }
+}

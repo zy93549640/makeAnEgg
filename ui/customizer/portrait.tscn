@@ -1,0 +1,36 @@
+[gd_scene format=3]
+[ext_resource type="PackedScene" path="res://ui/customizer/avatar.tscn" id="avatar"]
+
+[sub_resource type="Gradient" id="shadow_gradient"]
+colors = PackedColorArray(0.26,0.2,0.14,0.20,0.26,0.2,0.14,0)
+
+[sub_resource type="GradientTexture2D" id="shadow_texture"]
+gradient = SubResource("shadow_gradient")
+fill = 1
+fill_from = Vector2(0.5,0.5)
+fill_to = Vector2(1,0.5)
+
+[node name="Portrait" type="Control"]
+custom_minimum_size = Vector2(0, 330)
+mouse_filter = 2
+
+[node name="Shadow" type="TextureRect" parent="."]
+unique_name_in_owner = true
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -88
+offset_right = 88
+offset_top = 282
+offset_bottom = 301
+texture = SubResource("shadow_texture")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Avatar" parent="." instance=ExtResource("avatar")]
+unique_name_in_owner = true
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -145
+offset_right = 145
+offset_bottom = 290
+
