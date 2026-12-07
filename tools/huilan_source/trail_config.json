@@ -1,0 +1,17 @@
+{
+  "description": "011: return ribbon widths reduced by one third; opacity, height, texture and authored dissolve progress retained. Real-time recovery is retimed by timing_config.json.",
+  "approach_compress_begin": 0.26,
+  "approach_compress_end": 0.4,
+  "approach_height_ratio": 0.55,
+  "approach_dissolve_begin": 0.4,
+  "approach_dissolve_end": 0.64,
+  "approach_core_width": 46.0,
+  "approach_wave_width": 96.0,
+  "return_dissolve_begin": 1.25,
+  "return_dissolve_end": 1.39,
+  "return_core_width": 26.666667,
+  "return_wave_width": 56.0,
+  "core_opacity": 0.3,
+  "wave_opacity": 0.53,
+  "return_mesh_points": 193
+}

@@ -1,0 +1,16 @@
+[gd_scene load_steps=4 format=3]
+[ext_resource type="Script" path="attacker_preview.gd" id="attacker"]
+[ext_resource type="Script" path="ink_dance.gd" id="ink"]
+[ext_resource type="PackedScene" path="perspective_sweep.tscn" id="arc"]
+[node name="HuilanPreview" type="Node2D"]
+script = ExtResource("attacker")
+[node name="InkDance" type="Node2D" parent="."]
+script = ExtResource("ink")
+[node name="BackInk" type="Node2D" parent="InkDance"]
+z_index = -1
+[node name="FrontInk" type="Node2D" parent="InkDance"]
+z_index = 3
+
+
+[node name="PerspectiveSweep" parent="InkDance" instance=ExtResource("arc")]
+

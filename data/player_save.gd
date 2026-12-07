@@ -57,7 +57,30 @@ static func random_appearance(rng: RandomNumberGenerator) -> Dictionary:
 		else:
 			color = "%06x" % rng.randi_range(0, 0xffffff)
 		choices[part] = {"id": style.id, "color": color}
+	var colors := _random_skin_colors()
+	# Share skin rules while preserving the random stream for all other parts.
+	var skin_rng := RandomNumberGenerator.new()
+	skin_rng.seed = rng.seed
+	skin_rng.state = rng.state
+	choices.body.color = colors[skin_rng.randi_range(0, colors.size() - 1)]
 	return choices
+
+static func _random_skin_colors() -> PackedStringArray:
+	# Ten equally likely opaque sRGB #RRGGBB values; saves store the color, not its index.
+	var configured = CATALOG.data.body.get("random_colors")
+	var colors := PackedStringArray()
+	if configured is Array and configured.size() == 10:
+		for value in configured:
+			if not value is String or value.length() != 7 or not value.begins_with("#") or not Color.html_is_valid(value):
+				break
+			var color := Color.html(value).to_html(false)
+			if colors.has(color): break
+			colors.append(color)
+	if colors.size() == 10:
+		return colors
+	push_error("无效的随机肤色配置：body.random_colors 必须包含 10 个不同的 #RRGGBB 色号")
+	var style := find_style(&"body", CATALOG.data.body.default_id)
+	return PackedStringArray([Color.html(style.tone).to_html(false)])
 
 static func _first_queue(player: Dictionary) -> Array:
 	# Stable across an interrupted migration or a retry of the same creation.

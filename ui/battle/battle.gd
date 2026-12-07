@@ -6,6 +6,7 @@ const Combat = preload("res://data/combat_forecast.gd")
 const ForecastSide = preload("res://ui/battle/forecast_side.gd")
 const AttackPlayback = preload("res://ui/battle/attack_playback.gd")
 const ResultNotice = preload("res://ui/battle/result_notice.gd")
+const LocalDebug = preload("res://data/local_battle_debug.gd")
 const WALK: JSON = preload("res://data/battle_walk.json")
 const DEFAULT_BATTLE_FPS := 60
 enum Stage { ENTRY, WALK, ENCOUNTER, ATTACKS, RESULT, RECENTER, BLACK_OUT, BLACK_IN }
@@ -13,6 +14,8 @@ enum Stage { ENTRY, WALK, ENCOUNTER, ATTACKS, RESULT, RECENTER, BLACK_OUT, BLACK
 @export_range(0.01, 2.0) var blackout_seconds := 0.30
 var record: Dictionary
 var _preview := false
+var _debug_session: LocalDebug
+var _debug_panel: Control
 var _walk: Dictionary
 var _entry: Dictionary
 var _encounter: Dictionary
@@ -31,6 +34,7 @@ var _strength := 0.0
 var _avatar_rest: Vector2
 var _shadow_rest: Vector2
 var _period: float
+var _terrain_margin := 0.0
 var _previous_max_fps: int
 var _restore_vsync := false
 var _previous_vsync: DisplayServer.VSyncMode
@@ -69,7 +73,14 @@ func _ready() -> void:
 		var draft := PlayerSave.Generator.generate(0)
 		record = PlayerSave.new_record("预览", PlayerSave.appearance({}), draft)
 	_show_appearance(avatar, PlayerSave.hero(record))
+	if LocalDebug.available():
+		_debug_session = LocalDebug.new()
+	else:
+		set_process_input(false)
 	_period = $Battlefield/Terrain/Strip/RoadSurface.texture.get_width()
+	_terrain_margin = ceilf(playback.camera.distance_px + playback.camera.max_impulse_px + absf(AttackPlayback.SHOCK_PEAK.x)) + 2.0
+	$Battlefield/Terrain.offset_left = -_terrain_margin
+	$Battlefield/Terrain.offset_right = _terrain_margin
 	strip.offset_right = _period
 	_avatar_rest = avatar.position
 	_shadow_rest = shadow.position
@@ -274,7 +285,8 @@ func _advance_time(delta: float, duration: float) -> float:
 	return minf(delta, _stage_elapsed - before)
 
 func _settle_encounter() -> void:
-	var error := PlayerSave.finish_encounter(record, _fighting_id, not _preview)
+	var persist := not _preview and not (_debug_session and _debug_session.active)
+	var error := PlayerSave.finish_encounter(record, _fighting_id, persist)
 	if error != OK:
 		_save_failed(error, _settle_encounter)
 		return
@@ -312,7 +324,8 @@ func _return_pan(seconds: float) -> float:
 
 func _place_camera(pan: float) -> void:
 	actors.position.x = -pan
-	strip.position.x = -fposmod(_road_start + _walked + pan, _period)
+	# Compensate the extra left coverage so existing road tiles keep their phase.
+	strip.position.x = -fposmod(_road_start + _walked + pan - _terrain_margin, _period)
 
 func _update_battle_info(progress: float) -> void:
 	if progress < ForecastSide.WEAPON_START: return
@@ -356,10 +369,14 @@ func _advance_walk(delta: float, distance: float) -> void:
 			_prepare_enemy_art(record.enemy_queue[0])
 
 func _begin_encounter() -> void:
-	var error := PlayerSave.lock_encounter(record, not _preview)
+	var had_pending := _debug_session != null and not _debug_session.pending.is_empty()
+	var error := (_debug_session.lock_encounter(record, not _preview) if _debug_session
+			else PlayerSave.lock_encounter(record, not _preview))
 	if error != OK:
 		_save_failed(error, _begin_encounter)
 		return
+	if had_pending and _debug_session.pending.is_empty() and is_instance_valid(_debug_panel):
+		_debug_panel.show_applied()
 	var rival: Dictionary = record.enemy_queue[0]
 	_fighting_id = rival.id
 	_outcome = rival.battle_replay.outcome
@@ -381,6 +398,35 @@ func _save_failed(error: Error, retry: Callable) -> void:
 	push_error("无法准备遇敌存档：" + error_string(error))
 	if error != ERR_INVALID_DATA:
 		get_tree().create_timer(1.0).timeout.connect(retry, CONNECT_ONE_SHOT)
+
+func _input(event: InputEvent) -> void:
+	if not _debug_session or not LocalDebug.available(): return
+	if not event is InputEventKey or not event.pressed or event.echo: return
+	if event.keycode == KEY_F12:
+		_toggle_debug_panel()
+		get_viewport().set_input_as_handled()
+	elif event.keycode == KEY_ESCAPE and is_instance_valid(_debug_panel) and _debug_panel.visible:
+		_debug_panel.close()
+		get_viewport().set_input_as_handled()
+
+func _toggle_debug_panel() -> void:
+	if not is_instance_valid(_debug_panel):
+		# Load on demand only in a local editor binary; exports never instantiate it.
+		_debug_panel = load("res://ui/debug/battle_debug_panel.tscn").instantiate()
+		add_child(_debug_panel)
+		$DesktopHitRegion.debug_card = _debug_panel.card
+		# Descendant visibility/layout must settle before updating a stationary window.
+		_debug_panel.visibility_changed.connect($DesktopHitRegion.update_pose, CONNECT_DEFERRED)
+		_debug_panel.card.resized.connect($DesktopHitRegion.update_pose, CONNECT_DEFERRED)
+		_debug_panel.submitted.connect(_queue_debug_changes)
+	if _debug_panel.visible:
+		_debug_panel.close()
+	else:
+		var player := PlayerSave.hero(record)
+		_debug_panel.open(player.name, _debug_session.draft(player), not _debug_session.pending.is_empty(), _debug_session.active)
+
+func _queue_debug_changes(base: Dictionary, weapon_id: String) -> void:
+	_debug_panel.show_submission(_debug_session.queue_changes(base, weapon_id))
 
 func _exit_tree() -> void:
 	Engine.max_fps = _previous_max_fps

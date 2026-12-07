@@ -1,0 +1,4 @@
+interface:
+  display_name: "战斗攻击演出"
+  short_description: "统一设计泥人的战斗分镜、动作节奏、水墨特效与实战演出验收"
+  default_prompt: "使用 $battle-animation，为当前武器设计攻击演出，先给实际站位的分镜和节奏表。"

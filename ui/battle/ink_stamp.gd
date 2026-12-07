@@ -14,6 +14,7 @@ func sample(key: Variant, placement := Transform2D.IDENTITY) -> void:
 	visible = atlas != null and key != null
 	if not visible: return
 	_stamp = atlas.stamps[int(key[0])]
+	if not atlas.pages.is_empty(): texture = atlas.pages[int(_stamp.get("page", 0))]
 	region_rect = _stamp.region
 	transform = placement * key[1]
 	self_modulate.a = key[2]

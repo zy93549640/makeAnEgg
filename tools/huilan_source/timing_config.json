@@ -1,0 +1,10 @@
+{
+  "description": "011: preserve attack through 0.88s; add 0.16s to return flight and 0.04s to settling. Authored geometry remains the approved 010 version.",
+  "duration": 1.6,
+  "contact": 0.72,
+  "hitstop": 0.08,
+  "return_start": 0.88,
+  "landing": 1.48,
+  "authored_landing": 1.32,
+  "authored_duration": 1.4
+}

@@ -1,0 +1,6 @@
+{
+  "_description": "本地调试面板输入范围；沿用 unit_rules.json 的稳定属性 ID，单位为属性点，整数。仅影响调试输入，不限制正常成长。",
+  "minimum": 0,
+  "minimum_overrides": { "hp": 1 },
+  "maximum": 99999
+}

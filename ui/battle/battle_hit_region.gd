@@ -4,6 +4,7 @@ const Outline = preload("res://ui/components/alpha_outline.gd")
 const AvatarPreview = preload("res://ui/customizer/avatar.gd")
 const InkPose = preload("res://ui/battle/ink_pose.gd")
 const AttackPlayback = preload("res://ui/battle/attack_playback.gd")
+const WeaponPresentation = preload("res://ui/battle/weapon_presentation.gd")
 @export var player: AvatarPreview
 @export var enemy: AvatarPreview
 @export var strip: Control
@@ -15,11 +16,14 @@ const AttackPlayback = preload("res://ui/battle/attack_playback.gd")
 @export var blackout: ColorRect
 var _enabled := false
 var _contours := {}
+var _part_contours := {}
+var _occupied_bounds: Array[Rect2] = []
 var _ground: Array[PackedVector2Array] = []
 var _panels: Array[Node] = []
 var _paper_contours: Array[PackedVector2Array] = []
 var _notice_paths := {}
 var _amount_paths := {}
+var debug_card: Control
 
 func prepare(found_text: String) -> bool:
 	_enabled = OS.get_name() == "Windows" and DisplayServer.get_name() != "headless" and not OS.get_cmdline_args().has("--wid")
@@ -84,8 +88,15 @@ func _trace_actor(avatar: AvatarPreview) -> Array[PackedVector2Array]:
 	var layer: TextureRect = avatar.get_child(0)
 	var bounds := Rect2i(Vector2i.ZERO, Vector2i(layer.texture.get_size()))
 	var image := Image.create_empty(bounds.size.x, bounds.size.y, false, Image.FORMAT_RGBA8)
+	var parts := {}
 	for part: TextureRect in avatar.get_children():
-		image.blend_rect(avatar.base_image(part.texture), bounds, Vector2i.ZERO)
+		var source := avatar.base_image(part.texture)
+		image.blend_rect(source, bounds, Vector2i.ZERO)
+		# A half-size, deformed portrait needs a full native pixel of coverage after rounding.
+		parts[str(part.name)] = Outline.trace(source, 0.25, 2.5, 0.035)
+	_part_contours[avatar] = parts
+	for effect in playback.get_children():
+		if effect is WeaponPresentation: effect.prepare_actor_contours(avatar,parts)
 	return Outline.trace(image, 0.25, 1.25, 0.035)
 
 func _cache_ground() -> void:
@@ -114,11 +125,16 @@ func update_pose() -> void:
 	# Win32 truncates polygon vertices to whole window pixels.
 	ground_transform.origin += Vector2(0.5, 0.5)
 	var region := PackedVector2Array()
+	var overlay := PackedVector2Array()
+	if is_instance_valid(debug_card) and debug_card.is_visible_in_tree():
+		overlay = _window_rect(debug_card)
+		Outline.append_island(region, overlay)
 	var band := PackedVector2Array()
 	if light.is_visible_in_tree() and light.size.y > 0.0:
 		band = _window_rect(light)
-		Outline.append_island(region, band)
+		_append_outside_band(region, band, overlay)
 	var exposed: Array[PackedVector2Array] = []
+	_occupied_bounds.clear()
 	if battle_info.is_visible_in_tree():
 		for panel: Panel in _panels:
 			if panel.is_visible_in_tree():
@@ -135,6 +151,15 @@ func update_pose() -> void:
 		var pose := actor.get_viewport_transform() * actor.get_global_transform()
 		if not rig.visible: pose = pose.scaled_local(actor.size / layer.texture.get_size())
 		pose.origin += Vector2(0.5, 0.5)
+		if rig.visible and not rig.part_clips.is_empty():
+			var silhouette: Array[PackedVector2Array] = []
+			for part: String in _part_contours[actor]:
+				for shape: PackedVector2Array in _part_contours[actor][part]:
+					var polygon := pose * rig.contour(shape, layer.texture.get_size(), part)
+					if pose.determinant() < 0: polygon.reverse()
+					_merge_actor_shape(polygon, silhouette)
+			for polygon in silhouette: _append_effect_shape(polygon, exposed)
+			continue
 		for shape: PackedVector2Array in _contours[actor]:
 			var polygon := pose * (rig.contour(shape, layer.texture.get_size()) if rig.visible else shape)
 			if pose.determinant() < 0:
@@ -161,13 +186,17 @@ func update_pose() -> void:
 	# actor before appending it: Windows uses an alternate-fill window region.
 	for shape in _ground:
 		var ground := ground_transform * shape
-		_append_outside_band(region, ground, band)
+		var ground_bounds := _bounds(ground)
+		_append_below_overlay(region, ground, band, overlay)
 		var above: Array[PackedVector2Array] = []
 		for piece in exposed:
-			above.append_array(Geometry2D.clip_polygons(piece, ground))
+			if _bounds(piece).intersects(ground_bounds):
+				above.append_array(Geometry2D.clip_polygons(piece, ground))
+			else:
+				above.append(piece)
 		exposed = above
 	for piece in exposed:
-		_append_outside_band(region, piece, band)
+		_append_below_overlay(region, piece, band, overlay)
 	if region.size() >= 3 and region != get_window().mouse_passthrough_polygon:
 		get_window().mouse_passthrough_polygon = region
 
@@ -176,6 +205,13 @@ func _window_rect(control: Control) -> PackedVector2Array:
 	var rect := PackedVector2Array([Vector2.ZERO, Vector2(extent.x, 0), extent, Vector2(0, extent.y)])
 	return control.get_viewport_transform() * control.get_global_transform() * rect
 
+func _append_below_overlay(region: PackedVector2Array, piece: PackedVector2Array, band: PackedVector2Array, overlay: PackedVector2Array) -> void:
+	if overlay.is_empty():
+		_append_outside_band(region, piece, band)
+	else:
+		for outside in Geometry2D.clip_polygons(piece, overlay):
+			_append_outside_band(region, outside, band)
+
 func _append_outside_band(region: PackedVector2Array, piece: PackedVector2Array, band: PackedVector2Array) -> void:
 	if band.is_empty():
 		Outline.append_island(region, piece)
@@ -183,17 +219,42 @@ func _append_outside_band(region: PackedVector2Array, piece: PackedVector2Array,
 		for outside in Geometry2D.clip_polygons(piece, band):
 			Outline.append_island(region, outside)
 
+func _merge_actor_shape(shape: PackedVector2Array, silhouette: Array[PackedVector2Array]) -> void:
+	# Keep overlapping body parts as one island. Subtracting their overlap first
+	# creates shared edges that can open pixel cracks when Win32 rounds vertices.
+	var bounds := _bounds(shape)
+	for index in range(silhouette.size() - 1, -1, -1):
+		if not bounds.intersects(_bounds(silhouette[index])): continue
+		var merged := Geometry2D.merge_polygons(shape, silhouette[index])
+		# Preserve separate islands/holes for the existing overlap handling.
+		if merged.size() != 1: continue
+		shape = merged[0]
+		bounds = _bounds(shape)
+		silhouette.remove_at(index)
+	silhouette.append(shape)
+
 func _append_effect_shape(shape: PackedVector2Array, exposed: Array[PackedVector2Array]) -> void:
 	# The damage outline and the spark can cross the target's hair. Win32's
 	# alternate-fill rule would punch a hole wherever two solid islands overlap.
 	var pieces: Array[PackedVector2Array] = [shape]
-	for occupied in exposed:
+	var bounds := _bounds(shape)
+	while _occupied_bounds.size() < exposed.size():
+		_occupied_bounds.append(_bounds(exposed[_occupied_bounds.size()]))
+	for index in exposed.size():
+		if not bounds.intersects(_occupied_bounds[index]): continue
+		var occupied := exposed[index]
 		var outside: Array[PackedVector2Array] = []
 		for piece in pieces:
 			outside.append_array(Geometry2D.clip_polygons(piece, occupied))
 		pieces = outside
 		if pieces.is_empty(): return
 	exposed.append_array(pieces)
+
+static func _bounds(shape: PackedVector2Array) -> Rect2:
+	if shape.is_empty(): return Rect2()
+	var bounds := Rect2(shape[0],Vector2.ZERO)
+	for point in shape: bounds = bounds.expand(point)
+	return bounds
 
 func _append_panel(panel: Panel, exposed: Array[PackedVector2Array]) -> void:
 	# Stretch the original alpha contour at the same nine-patch cuts as the card.

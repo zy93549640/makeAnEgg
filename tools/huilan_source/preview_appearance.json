@@ -1,0 +1,47 @@
+{
+  "enemy": {
+    "body": {
+      "color": "f7e9d4",
+      "id": "body_001"
+    },
+    "clothing": {
+      "color": "dc009a",
+      "id": "clothing_004"
+    },
+    "eye": {
+      "color": "201e1c",
+      "id": "eye_001"
+    },
+    "face": {
+      "color": "c17093",
+      "id": "face_002"
+    },
+    "hair": {
+      "color": "d9d58d",
+      "id": "hair_004"
+    }
+  },
+  "player": {
+    "body": {
+      "color": "efd2c3",
+      "id": "body_001"
+    },
+    "clothing": {
+      "color": "64939b",
+      "id": "clothing_004"
+    },
+    "eye": {
+      "color": "201e1c",
+      "id": "eye_004"
+    },
+    "face": {
+      "color": "050032",
+      "id": "face_003"
+    },
+    "hair": {
+      "color": "a5fb84",
+      "id": "hair_001"
+    }
+  },
+  "source": "current saved player and opponent appearances"
+}

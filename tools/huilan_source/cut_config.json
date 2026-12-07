@@ -1,0 +1,19 @@
+{
+  "description": "007 preview: length x1.18, width 12.5px, center shifted 18px toward defender rear. Same angle, timing and droplets as 006.",
+  "start": [
+    -30.01,
+    73.3
+  ],
+  "end": [
+    75.01,
+    -127.3
+  ],
+  "width": 12.5,
+  "line_end": 0.25,
+  "effect_end": 0.43,
+  "droplet_count": 38,
+  "seed": 6006,
+  "extend_seconds": 0.08,
+  "initial_length_ratio": 0.04,
+  "extension_power": 0.85
+}

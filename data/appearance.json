@@ -2,6 +2,18 @@
   "body": {
     "label": "身体",
     "default_id": "body_001",
+    "random_colors": [
+      "#F7E9D4",
+      "#EFD2C3",
+      "#E6C5A8",
+      "#D7B497",
+      "#C9A27E",
+      "#B98B67",
+      "#A67453",
+      "#8B5E43",
+      "#6D4935",
+      "#4F3529"
+    ],
     "styles": [
       {
         "id": "body_001",

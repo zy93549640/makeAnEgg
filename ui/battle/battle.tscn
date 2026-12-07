@@ -6,12 +6,14 @@
 [ext_resource type="Texture2D" path="res://assets/battle/soil_section_003.png" id="soil"]
 [ext_resource type="PackedScene" path="res://ui/battle/forecast_side.tscn" id="side"]
 [ext_resource type="Script" path="res://ui/battle/attack_playback.gd" id="playback"]
+[ext_resource type="Script" path="res://ui/battle/attack_camera.gd" id="camera"]
 [ext_resource type="Script" path="res://ui/battle/defeat_motion.gd" id="defeat"]
 [ext_resource type="PackedScene" path="res://ui/battle/result_notice.tscn" id="result"]
 [ext_resource type="SystemFont" path="res://ui/customizer/ui_font.tres" id="font"]
 
 [ext_resource type="Script" path="res://ui/battle/ink_pose.gd" id="ink_pose"]
-[ext_resource type="PackedScene" path="res://ui/battle/iron_sword.tscn" id="iron_sword"]
+[ext_resource type="PackedScene" path="res://ui/battle/wuying.tscn" id="wuying"]
+[ext_resource type="PackedScene" path="res://ui/battle/huilan.tscn" id="huilan"]
 
 [ext_resource type="Script" path="res://ui/battle/hit_reaction.gd" id="reaction"]
 
@@ -133,7 +135,12 @@ default_critical = SubResource("default_critical")
 player_info = NodePath("../../BattleInfo/PlayerInfo")
 enemy_info = NodePath("../../BattleInfo/EnemyInfo")
 
-[node name="IronSword" parent="Battlefield/AttackPlayback" instance=ExtResource("iron_sword")]
+[node name="CameraMotion" type="Node" parent="Battlefield/AttackPlayback"]
+script = ExtResource("camera")
+
+[node name="Wuying" parent="Battlefield/AttackPlayback" instance=ExtResource("wuying")]
+
+[node name="Huilan" parent="Battlefield/AttackPlayback" instance=ExtResource("huilan")]
 
 [node name="DefeatMotion" type="Node" parent="Battlefield/AttackPlayback"]
 script = ExtResource("defeat")

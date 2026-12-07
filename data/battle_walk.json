@@ -7,7 +7,7 @@
   "start_blend_seconds": 0.1,
   "encounter": {
     "walk_distance_px": 600,
-    "enemy_distance_px": 450,
+    "enemy_distance_px": 360,
     "camera_seconds": 1.0,
     "search_pulse_seconds": 1.2,
     "search_min_opacity": 0.6,

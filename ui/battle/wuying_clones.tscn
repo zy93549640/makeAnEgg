@@ -1,0 +1,109 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://ui/battle/wuying_clones.gd" id="code"]
+[ext_resource type="Shader" path="res://ui/battle/wuying_clone.gdshader" id="shader"]
+[ext_resource type="Texture2D" path="res://水墨纹理/Texturelabs_InkPaint_141S.png" id="brush"]
+[sub_resource type="ShaderMaterial" id="ink_0"]
+resource_local_to_scene = true
+shader = ExtResource("shader")
+shader_parameter/brush_tex = ExtResource("brush")
+[sub_resource type="ShaderMaterial" id="ink_1"]
+resource_local_to_scene = true
+shader = ExtResource("shader")
+shader_parameter/brush_tex = ExtResource("brush")
+[sub_resource type="ShaderMaterial" id="ink_2"]
+resource_local_to_scene = true
+shader = ExtResource("shader")
+shader_parameter/brush_tex = ExtResource("brush")
+[sub_resource type="ShaderMaterial" id="ink_3"]
+resource_local_to_scene = true
+shader = ExtResource("shader")
+shader_parameter/brush_tex = ExtResource("brush")
+[sub_resource type="ShaderMaterial" id="ink_4"]
+resource_local_to_scene = true
+shader = ExtResource("shader")
+shader_parameter/brush_tex = ExtResource("brush")
+[sub_resource type="ShaderMaterial" id="ink_5"]
+resource_local_to_scene = true
+shader = ExtResource("shader")
+shader_parameter/brush_tex = ExtResource("brush")
+[node name="Clones" type="Node2D"]
+script = ExtResource("code")
+[node name="First" type="Node2D" parent="."]
+visible = false
+z_as_relative = false
+[node name="body" type="MeshInstance2D" parent="First"]
+material = SubResource("ink_0")
+[node name="face" type="MeshInstance2D" parent="First"]
+material = SubResource("ink_0")
+[node name="eye" type="MeshInstance2D" parent="First"]
+material = SubResource("ink_0")
+[node name="clothing" type="MeshInstance2D" parent="First"]
+material = SubResource("ink_0")
+[node name="hair" type="MeshInstance2D" parent="First"]
+material = SubResource("ink_0")
+[node name="Second" type="Node2D" parent="."]
+visible = false
+z_as_relative = false
+[node name="body" type="MeshInstance2D" parent="Second"]
+material = SubResource("ink_1")
+[node name="face" type="MeshInstance2D" parent="Second"]
+material = SubResource("ink_1")
+[node name="eye" type="MeshInstance2D" parent="Second"]
+material = SubResource("ink_1")
+[node name="clothing" type="MeshInstance2D" parent="Second"]
+material = SubResource("ink_1")
+[node name="hair" type="MeshInstance2D" parent="Second"]
+material = SubResource("ink_1")
+[node name="Third" type="Node2D" parent="."]
+visible = false
+z_as_relative = false
+[node name="body" type="MeshInstance2D" parent="Third"]
+material = SubResource("ink_2")
+[node name="face" type="MeshInstance2D" parent="Third"]
+material = SubResource("ink_2")
+[node name="eye" type="MeshInstance2D" parent="Third"]
+material = SubResource("ink_2")
+[node name="clothing" type="MeshInstance2D" parent="Third"]
+material = SubResource("ink_2")
+[node name="hair" type="MeshInstance2D" parent="Third"]
+material = SubResource("ink_2")
+[node name="Fourth" type="Node2D" parent="."]
+visible = false
+z_as_relative = false
+[node name="body" type="MeshInstance2D" parent="Fourth"]
+material = SubResource("ink_3")
+[node name="face" type="MeshInstance2D" parent="Fourth"]
+material = SubResource("ink_3")
+[node name="eye" type="MeshInstance2D" parent="Fourth"]
+material = SubResource("ink_3")
+[node name="clothing" type="MeshInstance2D" parent="Fourth"]
+material = SubResource("ink_3")
+[node name="hair" type="MeshInstance2D" parent="Fourth"]
+material = SubResource("ink_3")
+[node name="Fifth" type="Node2D" parent="."]
+visible = false
+z_as_relative = false
+[node name="body" type="MeshInstance2D" parent="Fifth"]
+material = SubResource("ink_4")
+[node name="face" type="MeshInstance2D" parent="Fifth"]
+material = SubResource("ink_4")
+[node name="eye" type="MeshInstance2D" parent="Fifth"]
+material = SubResource("ink_4")
+[node name="clothing" type="MeshInstance2D" parent="Fifth"]
+material = SubResource("ink_4")
+[node name="hair" type="MeshInstance2D" parent="Fifth"]
+material = SubResource("ink_4")
+[node name="Sixth" type="Node2D" parent="."]
+visible = false
+z_as_relative = false
+[node name="body" type="MeshInstance2D" parent="Sixth"]
+material = SubResource("ink_5")
+[node name="face" type="MeshInstance2D" parent="Sixth"]
+material = SubResource("ink_5")
+[node name="eye" type="MeshInstance2D" parent="Sixth"]
+material = SubResource("ink_5")
+[node name="clothing" type="MeshInstance2D" parent="Sixth"]
+material = SubResource("ink_5")
+[node name="hair" type="MeshInstance2D" parent="Sixth"]
+material = SubResource("ink_5")
+

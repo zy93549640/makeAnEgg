@@ -1,0 +1,270 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://ui/debug/battle_debug_panel.gd" id="code"]
+[ext_resource type="PackedScene" path="res://ui/customizer/action_button.tscn" id="button"]
+[ext_resource type="PackedScene" path="res://ui/customizer/step_button.tscn" id="step"]
+[ext_resource type="Theme" path="res://ui/customizer/customizer_theme.tres" id="theme"]
+
+[node name="BattleDebugPanel" type="Control"]
+visible = false
+z_index = 100
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme = ExtResource("theme")
+script = ExtResource("code")
+
+[node name="Card" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -312.0
+offset_top = -390.0
+offset_right = 312.0
+offset_bottom = 390.0
+mouse_filter = 0
+
+[node name="Inset" type="MarginContainer" parent="Card"]
+theme_override_constants/margin_left = 26
+theme_override_constants/margin_right = 26
+theme_override_constants/margin_top = 22
+theme_override_constants/margin_bottom = 22
+
+[node name="Content" type="VBoxContainer" parent="Card/Inset"]
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Card/Inset/Content"]
+theme_type_variation = &"PartTitle"
+text = "F12 · 本地调试"
+
+[node name="Subtitle" type="Label" parent="Card/Inset/Content"]
+unique_name_in_owner = true
+text = "我方泥人"
+text_overrun_behavior = 3
+
+[node name="Help" type="Label" parent="Card/Inset/Content"]
+theme_type_variation = &"SmallLabel"
+text = "确认后从下一场战斗开始使用。\n仅本次运行有效，调试战斗不写入存档。"
+autowrap_mode = 2
+
+[node name="Rule" type="HSeparator" parent="Card/Inset/Content"]
+
+[node name="Stats" type="GridContainer" parent="Card/Inset/Content"]
+unique_name_in_owner = true
+columns = 2
+theme_override_constants/h_separation = 20
+theme_override_constants/v_separation = 12
+
+[node name="hp" type="HBoxContainer" parent="Card/Inset/Content/Stats"]
+custom_minimum_size = Vector2(0, 54)
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="Card/Inset/Content/Stats/hp"]
+custom_minimum_size = Vector2(64, 0)
+text = "气血"
+
+[node name="Value" type="LineEdit" parent="Card/Inset/Content/Stats/hp"]
+custom_minimum_size = Vector2(130, 0)
+size_flags_horizontal = 3
+text = "0"
+alignment = 1
+max_length = 6
+context_menu_enabled = false
+virtual_keyboard_type = 2
+theme_override_colors/font_color = Color(0.25, 0.22, 0.17, 1)
+theme_override_colors/caret_color = Color(0.25, 0.22, 0.17, 1)
+
+[node name="strength" type="HBoxContainer" parent="Card/Inset/Content/Stats"]
+custom_minimum_size = Vector2(0, 54)
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="Card/Inset/Content/Stats/strength"]
+custom_minimum_size = Vector2(64, 0)
+text = "力量"
+
+[node name="Value" type="LineEdit" parent="Card/Inset/Content/Stats/strength"]
+custom_minimum_size = Vector2(130, 0)
+size_flags_horizontal = 3
+text = "0"
+alignment = 1
+max_length = 6
+context_menu_enabled = false
+virtual_keyboard_type = 2
+theme_override_colors/font_color = Color(0.25, 0.22, 0.17, 1)
+theme_override_colors/caret_color = Color(0.25, 0.22, 0.17, 1)
+
+[node name="spirit" type="HBoxContainer" parent="Card/Inset/Content/Stats"]
+custom_minimum_size = Vector2(0, 54)
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="Card/Inset/Content/Stats/spirit"]
+custom_minimum_size = Vector2(64, 0)
+text = "灵力"
+
+[node name="Value" type="LineEdit" parent="Card/Inset/Content/Stats/spirit"]
+custom_minimum_size = Vector2(130, 0)
+size_flags_horizontal = 3
+text = "0"
+alignment = 1
+max_length = 6
+context_menu_enabled = false
+virtual_keyboard_type = 2
+theme_override_colors/font_color = Color(0.25, 0.22, 0.17, 1)
+theme_override_colors/caret_color = Color(0.25, 0.22, 0.17, 1)
+
+[node name="technique" type="HBoxContainer" parent="Card/Inset/Content/Stats"]
+custom_minimum_size = Vector2(0, 54)
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="Card/Inset/Content/Stats/technique"]
+custom_minimum_size = Vector2(64, 0)
+text = "技巧"
+
+[node name="Value" type="LineEdit" parent="Card/Inset/Content/Stats/technique"]
+custom_minimum_size = Vector2(130, 0)
+size_flags_horizontal = 3
+text = "0"
+alignment = 1
+max_length = 6
+context_menu_enabled = false
+virtual_keyboard_type = 2
+theme_override_colors/font_color = Color(0.25, 0.22, 0.17, 1)
+theme_override_colors/caret_color = Color(0.25, 0.22, 0.17, 1)
+
+[node name="agility" type="HBoxContainer" parent="Card/Inset/Content/Stats"]
+custom_minimum_size = Vector2(0, 54)
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="Card/Inset/Content/Stats/agility"]
+custom_minimum_size = Vector2(64, 0)
+text = "敏捷"
+
+[node name="Value" type="LineEdit" parent="Card/Inset/Content/Stats/agility"]
+custom_minimum_size = Vector2(130, 0)
+size_flags_horizontal = 3
+text = "0"
+alignment = 1
+max_length = 6
+context_menu_enabled = false
+virtual_keyboard_type = 2
+theme_override_colors/font_color = Color(0.25, 0.22, 0.17, 1)
+theme_override_colors/caret_color = Color(0.25, 0.22, 0.17, 1)
+
+[node name="fortune" type="HBoxContainer" parent="Card/Inset/Content/Stats"]
+custom_minimum_size = Vector2(0, 54)
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="Card/Inset/Content/Stats/fortune"]
+custom_minimum_size = Vector2(64, 0)
+text = "气运"
+
+[node name="Value" type="LineEdit" parent="Card/Inset/Content/Stats/fortune"]
+custom_minimum_size = Vector2(130, 0)
+size_flags_horizontal = 3
+text = "0"
+alignment = 1
+max_length = 6
+context_menu_enabled = false
+virtual_keyboard_type = 2
+theme_override_colors/font_color = Color(0.25, 0.22, 0.17, 1)
+theme_override_colors/caret_color = Color(0.25, 0.22, 0.17, 1)
+
+[node name="defense" type="HBoxContainer" parent="Card/Inset/Content/Stats"]
+custom_minimum_size = Vector2(0, 54)
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="Card/Inset/Content/Stats/defense"]
+custom_minimum_size = Vector2(64, 0)
+text = "防御"
+
+[node name="Value" type="LineEdit" parent="Card/Inset/Content/Stats/defense"]
+custom_minimum_size = Vector2(130, 0)
+size_flags_horizontal = 3
+text = "0"
+alignment = 1
+max_length = 6
+context_menu_enabled = false
+virtual_keyboard_type = 2
+theme_override_colors/font_color = Color(0.25, 0.22, 0.17, 1)
+theme_override_colors/caret_color = Color(0.25, 0.22, 0.17, 1)
+
+[node name="spell_defense" type="HBoxContainer" parent="Card/Inset/Content/Stats"]
+custom_minimum_size = Vector2(0, 54)
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="Card/Inset/Content/Stats/spell_defense"]
+custom_minimum_size = Vector2(64, 0)
+text = "法防"
+
+[node name="Value" type="LineEdit" parent="Card/Inset/Content/Stats/spell_defense"]
+custom_minimum_size = Vector2(130, 0)
+size_flags_horizontal = 3
+text = "0"
+alignment = 1
+max_length = 6
+context_menu_enabled = false
+virtual_keyboard_type = 2
+theme_override_colors/font_color = Color(0.25, 0.22, 0.17, 1)
+theme_override_colors/caret_color = Color(0.25, 0.22, 0.17, 1)
+
+[node name="Limits" type="Label" parent="Card/Inset/Content"]
+unique_name_in_owner = true
+theme_type_variation = &"SmallLabel"
+text = "属性输入范围"
+autowrap_mode = 2
+
+[node name="WeaponTitle" type="Label" parent="Card/Inset/Content"]
+text = "装备武器"
+
+[node name="WeaponRow" type="HBoxContainer" parent="Card/Inset/Content"]
+theme_override_constants/separation = 12
+
+[node name="PreviousWeapon" parent="Card/Inset/Content/WeaponRow" instance=ExtResource("step")]
+unique_name_in_owner = true
+focus_mode = 2
+
+[node name="WeaponName" type="Label" parent="Card/Inset/Content/WeaponRow"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+horizontal_alignment = 1
+text = "铁剑"
+text_overrun_behavior = 3
+
+[node name="NextWeapon" parent="Card/Inset/Content/WeaponRow" instance=ExtResource("step")]
+unique_name_in_owner = true
+focus_mode = 2
+forward = true
+
+[node name="Status" type="Label" parent="Card/Inset/Content"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 68)
+size_flags_vertical = 3
+theme_type_variation = &"SmallLabel"
+theme_override_colors/font_color = Color(0.25, 0.4, 0.31, 1)
+text = "修改后点击「确认修改」"
+autowrap_mode = 2
+vertical_alignment = 1
+
+[node name="Actions" type="HBoxContainer" parent="Card/Inset/Content"]
+theme_override_constants/separation = 14
+
+[node name="Close" parent="Card/Inset/Content/Actions" instance=ExtResource("button")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 62)
+text = "关闭"
+
+[node name="Apply" parent="Card/Inset/Content/Actions" instance=ExtResource("button")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 62)
+theme_type_variation = &"ConfirmButton"
+text = "确认修改"
+

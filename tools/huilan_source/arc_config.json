@@ -1,0 +1,23 @@
+{
+  "description": "007 preview: flatter projected sweep plane; preserve radius, contact, angular span and timing from 006.",
+  "radius": 220.0,
+  "flattening": 0.37,
+  "bank_degrees": -4,
+  "perspective": 0.12,
+  "contact_angle": 60,
+  "contact_point": [
+    312.5,
+    35
+  ],
+  "sweep_start": 0.66,
+  "contact_time": 0.72,
+  "release_time": 0.8,
+  "fade_end": 0.99,
+  "start_angle": 150,
+  "release_angle": -95,
+  "end_angle": -115,
+  "trail_degrees": 260,
+  "radial_thickness": 64,
+  "near_opacity": 1.0,
+  "far_opacity": 0.68
+}

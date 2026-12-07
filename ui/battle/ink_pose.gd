@@ -11,10 +11,12 @@ var _shadow_rest: Vector2
 var _shadow_scale: Vector2
 var _shadow_alpha: float
 var _clip: SwordClip
+var part_clips: Dictionary = {}
 var _pose := -1
 
-func bind(clip: SwordClip, attacking: bool, portrait_texture: Texture2D = null) -> void:
+func bind(clip: SwordClip, attacking: bool, portrait_texture: Texture2D = null, parts: Dictionary = {}) -> void:
 	_clip = clip
+	part_clips = parts
 	_rest = body.position
 	_shadow_rest = shadow.position
 	_shadow_scale = shadow.scale
@@ -43,18 +45,21 @@ func sample(key: Array, displacement: Vector2) -> void:
 	body.position = _rest + offset_local
 	transform = body.get_transform()
 	if next_pose != _pose:
-		for layer in _layers: layer.mesh = _clip.meshes[next_pose]
+		for i in _layers.size():
+			var selected: SwordClip = part_clips.get(str(_sources[i].name), _clip)
+			_layers[i].mesh = selected.meshes[next_pose]
 		_pose = next_pose
 	shadow.position = _shadow_rest + Vector2(offset_local.x, 0)
 	shadow.scale = _shadow_scale * Vector2(key[3], key[4])
 	shadow.self_modulate.a = _shadow_alpha * float(key[5])
 	if key.size() > 6: modulate.a = key[6]
 
-func contour(source: PackedVector2Array, texture_size: Vector2) -> PackedVector2Array:
+func contour(source: PackedVector2Array, texture_size: Vector2, part := "") -> PackedVector2Array:
+	var selected: SwordClip = part_clips.get(part, _clip)
 	var result := PackedVector2Array()
 	result.resize(source.size())
 	for i in source.size():
-		result[i] = _clip.map_point(_pose, source[i] / texture_size)
+		result[i] = selected.map_point(_pose, source[i] / texture_size)
 	return result
 
 func release() -> void:
@@ -67,3 +72,4 @@ func release() -> void:
 	shadow.self_modulate.a = _shadow_alpha
 	modulate.a = 1.0
 	_pose = -1
+	part_clips = {}

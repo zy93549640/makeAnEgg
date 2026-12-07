@@ -1,0 +1,12 @@
+{
+  "description": "Six straight ink-double cuts, visibly accelerating. Reuses Huilan normal-hit cut feedback. No ground or endpoint clamps.",
+  "onsets": [0.40,0.76,1.03,1.23,1.37,1.46],
+  "travels": [0.28,0.23,0.18,0.13,0.10,0.09],
+  "scar_linger": 0.30,
+  "gather_start": 1.56,
+  "gather_end": 1.67,
+  "clone_scale": 0.42,
+  "angles": [178,-44,138,34,-140,-66],
+  "radius_range": [255,275],
+  "seed": 612003
+}

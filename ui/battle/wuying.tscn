@@ -1,0 +1,29 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://ui/battle/wuying.gd" id="code"]
+[ext_resource type="Resource" path="res://assets/battle/wuying/wuying_motion_001.tres" id="move"]
+[ext_resource type="Script" path="res://ui/battle/hit_reaction_style.gd" id="style"]
+[ext_resource type="Resource" path="res://assets/battle/wuying/wuying_reaction_001.res" id="reaction"]
+[ext_resource type="Resource" path="res://assets/battle/wuying/ink_wuying_impact_001.res" id="impact"]
+[ext_resource type="Resource" path="res://assets/battle/wuying/ink_wuying_back_001.res" id="back"]
+[ext_resource type="Resource" path="res://assets/battle/wuying/ink_wuying_front_001.res" id="front"]
+[ext_resource type="PackedScene" path="res://ui/battle/ink_stamp.tscn" id="stamp"]
+[ext_resource type="PackedScene" path="res://ui/battle/wuying_clones.tscn" id="clones"]
+[sub_resource type="Resource" id="hit"]
+script = ExtResource("style")
+clip = ExtResource("reaction")
+impact_atlas = ExtResource("impact")
+foreground_target = true
+defender_end_age = 0.9
+impact_z_index = 0
+[node name="Wuying" type="Node2D"]
+visible = false
+script = ExtResource("code")
+critical_motion = ExtResource("move")
+critical_reaction = SubResource("hit")
+[node name="BackInk" parent="." instance=ExtResource("stamp")]
+z_index = -1
+atlas = ExtResource("back")
+[node name="FrontInk" parent="." instance=ExtResource("stamp")]
+z_index = 5
+atlas = ExtResource("front")
+[node name="Clones" parent="." instance=ExtResource("clones")]

@@ -6,6 +6,9 @@ extends Resource
 @export_range(0.0, 2.0, 0.01, "suffix:s") var hitstop := 0.0
 @export var contact_offset := Vector2(-48, 10)
 @export_range(-180.0, 180.0, 0.1, "degrees") var strike_degrees := 0.0
+## Optional directional camera pulses: peak phase, lead span, return span, angle.
+## Authored alongside the move; amplitude lives in data/attack_camera.json.
+@export var camera_impulses: Array[Vector4]
 
 func contact_transform(target_pivot: Vector2, facing: float) -> Transform2D:
 	var target_axes := Transform2D(Vector2(facing, 0), Vector2.DOWN, target_pivot)

@@ -1,0 +1,10 @@
+{
+  "description": "normal/critical 是按攻击结果选择的稳定编号。backward_px 为共同后退距离，height_px 为离地峰值，单位为战场逻辑像素。flight_seconds/settle_seconds 为不含命中停顿的腾空/回稳秒数；专属受击结束时刻优先，时间不足时等比压缩。contact_squash/landing_squash 为纵向压缩比例，横向补偿面积；landing_fraction 为落地压缩占回稳时间的比例。shadow_height_px 为影子收缩淡出的参考高度，shadow_min_scale/shadow_min_alpha 为达到参考高度时相对原值的比例。",
+  "backward_px": 20,
+  "shadow_height_px": 40,
+  "shadow_min_scale": 0.75,
+  "shadow_min_alpha": 0.45,
+  "landing_fraction": 0.4,
+  "normal": {"height_px": 20, "flight_seconds": 0.28, "settle_seconds": 0.18, "contact_squash": 0.08, "landing_squash": 0.08},
+  "critical": {"height_px": 40, "flight_seconds": 0.40, "settle_seconds": 0.36, "contact_squash": 0.14, "landing_squash": 0.12}
+}

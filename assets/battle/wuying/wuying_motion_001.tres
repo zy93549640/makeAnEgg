@@ -1,0 +1,13 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://ui/battle/attack_motion.gd" id="1_druev"]
+
+[resource]
+script = ExtResource("1_druev")
+move_id = "wuying"
+duration = 3.2
+contact_time = 1.78
+hitstop = 0.14
+contact_offset = Vector2(0, 0)
+strike_degrees = -90.0
+camera_impulses = Array[Vector4]([Vector4(0.29091635, 0.03460674, 0.10382023, 178), Vector4(0.4813426, 0.028426966, 0.085280895, -44), Vector4(0.62120706, 0.022247192, 0.06674157, 138), Vector4(0.72174567, 0.016067415, 0.048202246, 34), Vector4(0.7933048, 0.01235955, 0.037078653, -140), Vector4(0.8415024, 0.011123596, 0.033370785, -66)])

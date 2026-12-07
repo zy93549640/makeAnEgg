@@ -1,0 +1,10 @@
+{
+  "description": "Final straight scar extended from 325 to 420 logical pixels following the red-line reference: 75 px farther below and 20 px higher above. All timing, width, body, camera and impact particles unchanged.",
+  "start_time": 1.68,
+  "extend_seconds": 0.12,
+  "fade_start": 1.84,
+  "end_time": 2.15,
+  "start": [360,145],
+  "end": [360,-275],
+  "width": 18.0
+}

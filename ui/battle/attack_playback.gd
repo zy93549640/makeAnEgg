@@ -7,11 +7,13 @@ const Replay = preload("res://data/battle_replay.gd")
 const HitReaction = preload("res://ui/battle/hit_reaction.gd")
 const Combat = preload("res://data/combat_forecast.gd")
 const AttackMotion = preload("res://ui/battle/attack_motion.gd")
+const AttackCamera = preload("res://ui/battle/attack_camera.gd")
 const HP_DRAIN_SECONDS := 0.15
 const TEXT_SECONDS := 0.50
-const SHOCK_SECONDS := 0.50
+const SHOCK_SECONDS := 0.80
 const SHOCK_HZ := 16.0
-const SHOCK_PEAK := Vector2(18, -7)
+const SHOCK_PEAK := Vector2(26, -10)
+const NORMAL_SHOCK_SCALE := 0.25
 
 @export var player: Control
 @export var enemy: Control
@@ -23,6 +25,7 @@ const SHOCK_PEAK := Vector2(18, -7)
 @onready var label: Label = $FloatingText/Amount
 @onready var defeat: DefeatMotion = $DefeatMotion
 @onready var battlefield: Control = get_parent()
+@onready var camera: AttackCamera = $CameraMotion
 
 var pose_changed := false
 var unused_time := 0.0
@@ -39,14 +42,18 @@ var _target: Control
 var _panel: ForecastSide
 var _outward := 1.0
 var _shock_remaining := 0.0
+var _shock_duration := SHOCK_SECONDS
+var _shock_peak := SHOCK_PEAK
 var _shock_outward := 1.0
-var _shock_origin := Vector2.ZERO
+var _stage_origin := Vector2.ZERO
+var _shock_shift := Vector2.ZERO
 var _world_shift := Vector2.ZERO
 var receiver: HitReaction
 var _text_anchor := Vector2.ZERO
 var _move: AttackMotion
 
 func _ready() -> void:
+	_stage_origin = battlefield.position
 	for child in get_children():
 		if child is Presentation:
 			for motion: AttackMotion in [child.normal_motion, child.critical_motion]:
@@ -79,7 +86,8 @@ static func text_for(attack: Dictionary) -> String:
 func start(replay: Dictionary, player_id: String) -> void:
 	_finish_attack()
 	_shock_remaining = 0.0
-	_set_stage_shift(Vector2.ZERO)
+	_shock_shift = Vector2.ZERO
+	_apply_stage_shift()
 	_unit_moves.clear()
 	for unit_id: String in replay.opening:
 		_unit_moves[unit_id] = _moves_for(Combat.weapon_by_id(Replay.weapon_id_for(replay, unit_id)))
@@ -109,6 +117,7 @@ func advance(delta: float) -> bool:
 		if is_equal_approx(_elapsed, contact): _elapsed = contact
 		if is_equal_approx(_elapsed, duration): _elapsed = duration
 		var phase := _move.phase_at(_elapsed, attack.hit)
+		camera.sample(phase)
 		if presentation and _elapsed < duration:
 			presentation.sample(phase)
 			pose_changed = true
@@ -123,6 +132,7 @@ func advance(delta: float) -> bool:
 		if _elapsed < duration:
 			_sample_feedback(attack, age)
 			receiver.sample(attack, phase, age, _move)
+			pose_changed = pose_changed or receiver.pose_changed
 			break
 		# A long frame may cross several attacks, including the final blow.
 		_panel.set_gauge_hp(attack.hp_after)
@@ -155,6 +165,7 @@ func _prepare_attack(attack: Dictionary) -> void:
 		if _elapsed < _move.duration:
 			presentation.begin(actor, swing, absf(destination.x - origin.x), critical_variant)
 	assert(_move.contact_time + _move.hitstop < _move.duration, "An attack must leave time for recovery")
+	camera.begin(_move.move_id, attack.critical, facing, _move)
 	# Set the contact before a cut can cross the opponent.
 	var contact := _move.contact_transform(destination, facing)
 	_outward = signf(contact.determinant()) if is_zero_approx(contact.x.x) else signf(contact.x.x)
@@ -164,9 +175,11 @@ func _prepare_attack(attack: Dictionary) -> void:
 
 func _begin_impact(attack: Dictionary, age: float) -> void:
 	_struck = true
-	if attack.critical and attack.damage > 0 and attack.hp_before != attack.hp_after:
-		if _world_shift == Vector2.ZERO: _shock_origin = battlefield.position
-		_shock_remaining = SHOCK_SECONDS - age
+	if attack.hit and attack.damage > 0 and attack.hp_before > attack.hp_after:
+		var strength := 1.0 if attack.critical else NORMAL_SHOCK_SCALE
+		_shock_duration = SHOCK_SECONDS * strength
+		_shock_peak = SHOCK_PEAK * strength
+		_shock_remaining = _shock_duration - age
 		_shock_outward = _outward
 	_panel.set_current_hp(attack.hp_after)
 	label.text = text_for(attack)
@@ -188,13 +201,15 @@ func _sample_feedback(attack: Dictionary, age: float) -> void:
 func _sample_shock() -> void:
 	if is_zero_approx(_shock_remaining): _shock_remaining = 0.0
 	if _shock_remaining <= 0.0:
-		_set_stage_shift(Vector2.ZERO)
+		_shock_shift = Vector2.ZERO
+		_apply_stage_shift()
 		return
-	var age := SHOCK_SECONDS - _shock_remaining
-	var progress := age / SHOCK_SECONDS
+	var age := _shock_duration - _shock_remaining
+	var progress := age / _shock_duration
 	var amplitude := 1.0 - progress * progress
 	var oscillation := cos(TAU * SHOCK_HZ * age)
-	_set_stage_shift(SHOCK_PEAK * Vector2(_shock_outward, 1.0) * (amplitude * oscillation))
+	_shock_shift = _shock_peak * Vector2(_shock_outward, 1.0) * (amplitude * oscillation)
+	_apply_stage_shift()
 
 func _throw_text(age: float, heavy: bool, outward: float, center: Vector2) -> void:
 	var hold := 0.06 if heavy else 0.0
@@ -216,17 +231,29 @@ func _throw_text(age: float, heavy: bool, outward: float, center: Vector2) -> vo
 	floating.rotation_degrees = outward * lerpf(-10.0, 4.0, smoothstep(0.0, 0.85, progress))
 	floating.modulate.a = 1.0 - smoothstep(TEXT_SECONDS - 0.09, TEXT_SECONDS, age)
 
-func _set_stage_shift(shift: Vector2) -> void:
+func _apply_stage_shift() -> void:
+	var shift := camera.offset + _shock_shift
 	if shift == _world_shift: return
-	battlefield.position = _shock_origin + shift
+	battlefield.position = _stage_origin + shift
 	_world_shift = shift
 	pose_changed = true
 
 func _finish_attack() -> void:
+	camera.finish()
+	_apply_stage_shift()
 	if presentation:
 		presentation.finish()
 		presentation = null
 	if receiver:
 		receiver.finish()
+		pose_changed = true
 		receiver = null
 	floating.hide()
+
+func _exit_tree() -> void:
+	# Removing playback must release airborne bodies as well as the stage offset.
+	_finish_attack()
+	_shock_remaining = 0.0
+	_shock_shift = Vector2.ZERO
+	_world_shift = Vector2.ZERO
+	battlefield.position = _stage_origin

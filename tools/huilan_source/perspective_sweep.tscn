@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3]
+[ext_resource type="Script" path="perspective_sweep.gd" id="sweep"]
+[node name="PerspectiveSweep" type="Node2D"]
+script = ExtResource("sweep")
+[node name="FarArc" type="MeshInstance2D" parent="."]
+z_index = -1
+[node name="NearArc" type="MeshInstance2D" parent="."]
+z_index = 3

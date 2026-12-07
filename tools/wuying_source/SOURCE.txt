@@ -1,0 +1,21 @@
+无影斩正式资源来源与重建
+采用：用户确认的「无影斩_分身镜头20像素_原速预览_008」，2026-12-06；接入验收 2026-12-07。
+总长 3.2 秒；接触 1.78 秒；命中停顿 0.14 秒；分身六刀峰值均为 20 个战场逻辑像素。
+保留定稿的起势、前冲消失、六刀加速、收锋、420 像素向上直斩及空中翻滚回位。
+普通攻击的场景、动作和图集均不变。会心沿用原敌人身体反馈（接触后 0.90 秒）与通用 0.80 秒震屏。
+
+重建：Godot --path <项目> --script res://tools/bake_wuying.gd （需要图形渲染器）
+导入：Godot --headless --path <项目> --editor --import
+生成目录：assets/battle/wuying/。生成的 .res、.tres 与 PNG 不是手动编辑源。
+时序与轨迹：motion.json / motion.gd、sequence.json；末刀：finisher.json；末刀溅墨：finisher_particles.json。
+镜头基础轨迹和六刀幅度的唯一编辑源：data/attack_camera.json 的 profiles.wuying / impulses.wuying。
+sequence.gd 读取该幅度；相位时刻、方向来自分身的实际切线和出刀时序，由 bake 写入 AttackMotion。
+
+复用：tools/huilan_source/motion.gd 的形变工具、cut_feedback.tscn / cut_ink.gdshader 的笔直斩痕、项目水墨笔刷。
+防守身体参考 defender_reference_001.res 是旧会心动作的离线参考，仅保留受击姿势用于生成，运行时不依赖 tools。
+角色不烘焙成图：本体五部件保留现有外观和实例染色；六个墨色分身复用当前角色贴图与共享缓存网格，材质按分身独立。
+本体 321 帧，分身 61 个形变姿态；背面墨势、正面斩痕、实际命中溅墨分别打包，单页上限 4096。
+原生透明窗口覆盖轮廓采用半尺寸蒙版扩边，画面笔触保持原分辨率。图集时刻取采样边界右侧，防止斩痕寿命终点残留一帧。
+
+验收工具：tools/capture_sword.gd --critical / --right / --measure / --effects-off / --window-check。
+该工具加载正式战场与正式演出，不替换成预览节点；像素比较用 compare_captures.ps1，原生窗口用 check_sword_window.ps1 -Critical。

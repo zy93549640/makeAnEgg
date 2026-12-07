@@ -1,0 +1,4 @@
+interface:
+  display_name: "动作基底与物理设计"
+  short_description: "根据武器重量、支撑和发力路径设计可读的泥人攻击姿势与动作节奏"
+  default_prompt: "Use $action-choreography-reference to extract motion grammar from action references and turn it into physically credible choreography prompts."

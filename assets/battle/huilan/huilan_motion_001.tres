@@ -1,0 +1,12 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://ui/battle/attack_motion.gd" id="1_a4cps"]
+
+[resource]
+script = ExtResource("1_a4cps")
+move_id = "huilan"
+duration = 1.6
+contact_time = 0.72
+hitstop = 0.08
+contact_offset = Vector2(-47.5, -10.5)
+strike_degrees = -56.0

@@ -27,6 +27,10 @@ static func weapon_by_id(id: String) -> Dictionary:
 	if weapon.power < 0:
 		push_error("武器威力必须大于等于零：" + id)
 		return {}
+	for field in ["debug_only", "guaranteed_critical"]:
+		if not weapon.get(field, false) is bool:
+			push_error("武器开关必须为布尔值：%s.%s" % [id, field])
+			return {}
 	return weapon
 
 static func _valid_moves(moves: Variant) -> bool:
@@ -45,7 +49,7 @@ static func physical(attacker: Dictionary, defender: Dictionary, weapon: Diction
 	return {
 		"hit": clampi(hit - avoid, 0, 100),
 		"damage": physical_damage(attacker, defender, weapon),
-		"critical": clampi(critical - resist, 0, 100),
+		"critical": 100 if weapon.get("guaranteed_critical", false) else clampi(critical - resist, 0, 100),
 	}
 
 static func physical_damage(attacker: Dictionary, defender: Dictionary, weapon: Dictionary, critical := false) -> int:

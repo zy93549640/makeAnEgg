@@ -1,0 +1,16 @@
+回澜正式资源来源与重建
+采用：用户确认的「回澜_1.6秒回位_原速预览_011」，2026-12-06。
+输入：本目录保留定稿动作、时序、墨势、斜斩和预览外观；水墨笔刷复用项目水墨纹理。
+没有重新生成或重画角色美术。实际角色仍使用 Avatar 的五部件贴图与实例染色。
+
+重建：Godot --path <项目> --script res://tools/bake_huilan.gd （需要图形渲染器）
+之后：Godot --headless --path <项目> --editor --import
+生成目录：assets/battle/huilan/，其中 .res / 图集为派生资源，不手工编辑。
+源稿 timing_config.json 管理 1.6 秒实际时序；motion_config.json 是原 1.4 秒姿态的作者时间轴，由 timing_map.gd 映射。
+受击身体参考 defender_reference_001.res 仅参与离线生成，正式运行不加载工具目录。
+导出 161 个 100 Hz 身体采样；墨迹按背面、正面、受击三条轨道紧裁切打包，单页最长 4096 像素、留 2 像素边距。
+原始刀光近/远层与残墨分别合成到对应前后景，受击墨迹独立保留目标静止枢轴的注册位置。
+
+验收：tools/capture_sword.gd 使用正式战场，不替换演出。--out=<绝对目录>，可加 --right / --critical / --measure / --effects-off。
+--measure 连续采样五轮，包含原生透明窗口轮廓更新时间；输出 sample_us 是回放与轮廓的 CPU 时间；frame_wall_us 含帧限速等待，render_cpu_ms / render_gpu_ms 是 Godot 视口计时。
+使用 tools/compare_captures.ps1 对齐同编号帧；tools/check_sword_window.ps1 检查实际 Win32 窗口区域。

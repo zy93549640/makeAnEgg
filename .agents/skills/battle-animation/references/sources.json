@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "installed_on": "2026-12-06",
+  "path_base": "../../ (relative to this manifest; the .agents/skills directory)",
+  "sources": [
+    {
+      "name": "sprite-animation",
+      "repo": "ProkStudio/skills",
+      "commit": "056b13a91db5d0bb6a195f5271360aaf82270fdb",
+      "path": "skills/game/2d/sprite-animation",
+      "license": "Not specified for this directory; collection LICENSE excludes skills/",
+      "url": "https://github.com/ProkStudio/skills/tree/056b13a91db5d0bb6a195f5271360aaf82270fdb/skills/game/2d/sprite-animation",
+      "upstream_files_sha256": {
+        "references/core-cycles.md": "8d38874132400c17c469f09b292be1cbf3020325207094170ed752514bba80c9",
+        "references/impact-and-combat.md": "e6de218ee2cf9930dc0b34b0a27705e375709db69c2b5466079edece15589e01",
+        "references/spritesheets-and-export.md": "69e1442bd7d53ee3c428203521b834bf7f71225b1e1aa3a1a7fdb83d1e11c3ed",
+        "references/timing-and-spacing.md": "2325b8e5778b21465f0299bb6092a0b4ecd3b1d876dbf3ebbd0ffec5e97eff3f",
+        "SKILL.md": "10f2dd74b957aa4dd3914658f37ccede5041a97aa4aac186beebe9e9694ec90c"
+      },
+      "local_changes": [
+        "Project integration note added; project rules and current authorization govern upstream examples.",
+        "Top-level version moved under metadata for Codex validation.",
+        "Description shortened and existing project context used before asking questions.",
+        "Missing companion paths mapped to included skills and project integration."
+      ],
+      "license_url": "https://github.com/ProkStudio/skills/blob/056b13a91db5d0bb6a195f5271360aaf82270fdb/LICENSE",
+      "installed_files_sha256": {
+        "references/core-cycles.md": "8d38874132400c17c469f09b292be1cbf3020325207094170ed752514bba80c9",
+        "references/impact-and-combat.md": "64b81dc9fd38673967d62d8fd0fa05e1b366e708f8c1a27e6af1600fc40baab3",
+        "references/spritesheets-and-export.md": "b91fe96a3a700967c60cb7e445ce6d652594e8d4ceaff6b2d5f696e4b78efe5b",
+        "references/timing-and-spacing.md": "2325b8e5778b21465f0299bb6092a0b4ecd3b1d876dbf3ebbd0ffec5e97eff3f",
+        "SKILL.md": "a3526048073f7811292879efa5fbc0e70776adf75076a9b5e6842344646c985b"
+      }
+    },
+    {
+      "name": "fx-craft",
+      "repo": "twglhk/gamedev-agent-skills",
+      "commit": "1a6de03b29c204bb4244d023800b48285cc8394d",
+      "path": "skills/fx-craft",
+      "license": "MIT",
+      "url": "https://github.com/twglhk/gamedev-agent-skills/tree/1a6de03b29c204bb4244d023800b48285cc8394d/skills/fx-craft",
+      "upstream_files_sha256": {
+        "references/perf.md": "3063977845465f1e256813c71c89e9bb0d423283a5bab744152f22d15f11eec0",
+        "references/rubric.md": "c953c40e9dd47943d188c68c0a85d88a139f028638df974331d1976b47f0ac3d",
+        "references/shaders.md": "b7712e614296de31c1ec70a8e1441d047c59fc99c44d951e61d7d41a4809e606",
+        "references/sound.md": "50d83227b5bbc24b991536da4992db6e0ab0793c6b71dcb035a7044199c0a920",
+        "references/vfx.md": "772d805c65e58035624589a2c9376948150f16d570b142830c3c31afb66720a6",
+        "scripts/capture.py": "e50019b54f237475df91a8c5f5b996e808d4e219651ddb581e1654e3a9479891",
+        "scripts/measure.py": "844621286a34238e15e95a7f667a94c3ed9ff24c4648dd1ef1da19cedbaf69e4",
+        "SKILL.md": "da5d89457a08812d74173836ed6c4ba9d5f5f9263f7b7b345d333d43e16d017f"
+      },
+      "local_changes": [
+        "Project integration note added; project rules and current authorization govern upstream examples.",
+        "Provider, approval and lane-specific instructions adapted to current tools and existing authorization.",
+        "Capture and measurement scripts retained byte-for-byte; optional dependencies and Unix perf guard documented."
+      ],
+      "license_url": "https://raw.githubusercontent.com/twglhk/gamedev-agent-skills/1a6de03b29c204bb4244d023800b48285cc8394d/LICENSE",
+      "installed_files_sha256": {
+        "LICENSE": "d394acacbd0ceb26fa7d328979477a822a6bbb796b71eb248e17f12665243c94",
+        "references/perf.md": "3063977845465f1e256813c71c89e9bb0d423283a5bab744152f22d15f11eec0",
+        "references/rubric.md": "c953c40e9dd47943d188c68c0a85d88a139f028638df974331d1976b47f0ac3d",
+        "references/shaders.md": "b7712e614296de31c1ec70a8e1441d047c59fc99c44d951e61d7d41a4809e606",
+        "references/sound.md": "50d83227b5bbc24b991536da4992db6e0ab0793c6b71dcb035a7044199c0a920",
+        "references/vfx.md": "772d805c65e58035624589a2c9376948150f16d570b142830c3c31afb66720a6",
+        "scripts/capture.py": "e50019b54f237475df91a8c5f5b996e808d4e219651ddb581e1654e3a9479891",
+        "scripts/measure.py": "844621286a34238e15e95a7f667a94c3ed9ff24c4648dd1ef1da19cedbaf69e4",
+        "SKILL.md": "a95b63343e907efdc6e0e111d179c8f50ecf399591f4b0dd501a2c7bc2ccdcd8"
+      }
+    },
+    {
+      "name": "animators-survival-kit",
+      "repo": "sumyunq/custom_skills",
+      "commit": "6b0b2e082cb3299bbeeba750155ab1acee00e7d3",
+      "path": "skills/animatorsSurvivalKit",
+      "license": "No root LICENSE found at pinned commit",
+      "url": "https://github.com/sumyunq/custom_skills/tree/6b0b2e082cb3299bbeeba750155ab1acee00e7d3/skills/animatorsSurvivalKit",
+      "upstream_files_sha256": {
+        "SKILL.md": "64a92118453005e09b01c7c0cf0460e1c164c5916dd81a91f181639e692f0deb"
+      },
+      "local_changes": [
+        "Project integration note added; project rules and current authorization govern upstream examples.",
+        "Frontmatter name normalized from animatorsSurvivalKit to animators-survival-kit."
+      ],
+      "installed_files_sha256": {
+        "SKILL.md": "07f8a51e7d219b17a7873ab481f62fe87e3b5ab54ce73ca8d6354cb2046d7705"
+      }
+    },
+    {
+      "name": "action-choreography-reference",
+      "repo": "snowfrost/skill-movie",
+      "commit": "69f6db670ecf305e84f199e418bddbf2c1d988fe",
+      "path": "action-choreography-reference",
+      "license": "No root LICENSE found at pinned commit",
+      "url": "https://github.com/snowfrost/skill-movie/tree/69f6db670ecf305e84f199e418bddbf2c1d988fe/action-choreography-reference",
+      "upstream_files_sha256": {
+        "agents/openai.yaml": "6d5afa27dc3c391b6b28d2c716ec40eda1d716fbe7f4cb2ffd40631f7da8c19a",
+        "references/action-prompt-grammar-from-motion.md": "7f49e8c645e855492e65330328fc32263197ff4475ebad9136c50daaa101cd9b",
+        "references/action-reference-map.md": "212e4f6bbadebbb8b9eb0d154d1316762c5984fbedaa74a095de2fa09dfb5c81",
+        "references/combat-impact-state-progression.md": "94ec8b69fcd6a4589cdd4d9076321317393502e1f2fb6c97711ef4a3414d0341",
+        "references/contact-constraint-topology.md": "6f0aa8a5d3139afc69a9c12992cb679a32281bd95989d2290f38a96ded436876",
+        "references/exchange-response-logic.md": "5880c9ef3ea29681fd145fd547fe085dceb5874da3ded24751d90efbccc7c42c",
+        "references/fight-dramaturgy-and-payoff.md": "db3d5e0268fdd807d1343d8d8cc4306b3616f275c080fc5ac362c8228ef2fa56",
+        "references/fight-system.md": "c1aa6cd322710ec84a33eb4cd99e3905d75d08b3a722cd866c56799bbab25c67",
+        "references/full-body-locomotion-grounding.md": "57b72fc2bf6c5723f2ef5cfefd84a18d36c66b424c9ada1e1ef891e1accd52bd",
+        "references/martial-arts-visual-mechanics.md": "b214135f49a643403e4707df30740ba7367436d9703fd0dacc2807d68b2a0327",
+        "references/weapon-body-dynamics.md": "73d70a398c982a6db28c5136db9f7ab77849a71e25bc266dc8eee5e4e9db9e67",
+        "SKILL.md": "ad946ec85add16534324c848c937b11a4e1927a0563dbfdcf80c56044c1c73fc"
+      },
+      "local_changes": [
+        "Project integration note added; project rules and current authorization govern upstream examples.",
+        "Uninstalled sibling-skill handoffs replaced with bundled skills, project context or available reference tools.",
+        "Chinese UI description adjusted to Codex length requirements; existing prompt retained."
+      ],
+      "installed_files_sha256": {
+        "agents/openai.yaml": "5bea9e100a5f420610d1ce01c985c2e18dd356f52500671e511fabfac11bb3ce",
+        "references/action-prompt-grammar-from-motion.md": "7f49e8c645e855492e65330328fc32263197ff4475ebad9136c50daaa101cd9b",
+        "references/action-reference-map.md": "212e4f6bbadebbb8b9eb0d154d1316762c5984fbedaa74a095de2fa09dfb5c81",
+        "references/combat-impact-state-progression.md": "c0ff11466871ae8236e254851fd3cc65a08d84e2348513804cf96d1d21e17c11",
+        "references/contact-constraint-topology.md": "6f0aa8a5d3139afc69a9c12992cb679a32281bd95989d2290f38a96ded436876",
+        "references/exchange-response-logic.md": "e4b5180b240738606fd26628ed6226f46d4b0dcc52de5b50887b662cf6807d92",
+        "references/fight-dramaturgy-and-payoff.md": "20afb36cecf34e482133cf1104abdcf947550f259a5958fc48f46f8dd46081af",
+        "references/fight-system.md": "c1aa6cd322710ec84a33eb4cd99e3905d75d08b3a722cd866c56799bbab25c67",
+        "references/full-body-locomotion-grounding.md": "57b72fc2bf6c5723f2ef5cfefd84a18d36c66b424c9ada1e1ef891e1accd52bd",
+        "references/martial-arts-visual-mechanics.md": "b214135f49a643403e4707df30740ba7367436d9703fd0dacc2807d68b2a0327",
+        "references/weapon-body-dynamics.md": "73d70a398c982a6db28c5136db9f7ab77849a71e25bc266dc8eee5e4e9db9e67",
+        "SKILL.md": "11bb186b709ab443cef98f59f0f20543d11b13f11c38d045c66db114fe993204"
+      }
+    }
+  ]
+}

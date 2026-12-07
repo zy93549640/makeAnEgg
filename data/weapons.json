@@ -9,5 +9,18 @@
     "critical": 0,
     "avoid": 0,
     "critical_resist": 0
+  },
+  "weapon_002": {
+    "name": "测试用-必定会心",
+    "icon": "res://assets/battle/weapon_001.png",
+    "attack_type": "physical",
+    "family": "physical_sword",
+    "power": 1,
+    "hit": 90,
+    "critical": 100,
+    "avoid": 0,
+    "critical_resist": 0,
+    "debug_only": true,
+    "guaranteed_critical": true
   }
 }

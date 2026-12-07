@@ -19,7 +19,15 @@ void fragment() {
 		if (part == 0 || (part == 1 && !use_mask)) {
 			w = clamp(part == 0 ? (l-48.0)/90.0 : (l-65.0)/100.0, 0.0, 1.0);
 		}
-		if (part == 1) {
+		if (part == 0) {
+			// Transfer paper shading as one brightness ratio to preserve the chosen hue.
+			// The existing dark-pixel weight keeps ink lines and edge texture intact.
+			float base_l = dot(n, vec3(0.2126, 0.7152, 0.0722)) * 255.0;
+			// Keep fine paper grain visible in dark pigments after 8-bit quantization.
+			float pigment_l = dot(t, vec3(0.2126, 0.7152, 0.0722)) * 255.0;
+			float grain_gain = clamp(base_l / max(pigment_l, 1.0), 1.0, 3.0);
+			dyed = t * pow(l / max(base_l, 1.0), grain_gain);
+		} else if (part == 1) {
 			dyed = l <= 222.0 ? t * pow(l/222.0,1.35) : t + (1.0-t)*0.40*pow((l-222.0)/33.0,1.25);
 		} else if (part == 2) {
 			float g = texture(gray_base, UV).r * 255.0;
